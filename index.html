@@ -87,11 +87,16 @@ table.t td:first-child{font-weight:500}
 /* Trang chủ */
 /* Thẻ xám có dải đỏ ở góc, giống đầu trang của bộ slide */
 /* Trang bắt đầu */
-.bdau{max-width:640px;margin:0 auto;display:grid;gap:14px}.bdau h1{text-align:center;margin:12px 0 10px}.bdau a{color:inherit;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:12px;transition:border-color .15s,box-shadow .15s}.bdau a:hover{border-color:var(--pri4);box-shadow:var(--sh2)}
+.bdau{max-width:640px;margin:0 auto;display:grid;gap:14px}.bdau a{color:inherit;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:12px;transition:border-color .15s,box-shadow .15s}.bdau a:hover{border-color:var(--pri4);box-shadow:var(--sh2)}
 .bdau b{display:block;font-size:18px;line-height:1.35}.bdau small{display:block;font-size:15px;color:var(--mute);line-height:1.45}.bdau-m{flex:1;min-width:0}
 .bdau-h{display:flex;flex-wrap:wrap;align-items:center;gap:16px 20px;padding:0 20px 20px;overflow:hidden}.bdau-a{flex:0 0 calc(100% + 40px);margin:0 -20px;padding:14px;background:#fff;border-bottom:1px solid var(--line)}.bdau-a svg{display:block;width:100%;height:210px}
 .bdau-h>.btn{padding:12px 22px;border-color:var(--pri);background:var(--pri);color:#fff}.bdau-h:hover>.btn{background:var(--pri3)}.bdau .tdo{margin-top:8px}
 .bdau-t{display:flex;align-items:center;gap:16px;padding:16px 20px}.bdau-t>svg{width:20px;height:20px;flex:none;color:var(--mute)}
+/* Máy tính: trải hết bề ngang và bề cao, Học lớn bên trái, Dạy và Công cụ xếp bên phải */
+@media (min-width:900px){.page:has(>.bdau){max-width:2400px;display:flex;flex-direction:column;padding:clamp(24px,2.4vw,44px)}
+.bdau{max-width:none;width:100%;margin:0;flex:1;max-height:1100px;gap:clamp(16px,1.5vw,26px);grid-template:minmax(0,1fr) minmax(0,1fr)/minmax(0,1.9fr) minmax(300px,1fr)}.bdau a{border-radius:18px}.bdau b{font-size:clamp(20px,1.5vw,27px)}.bdau small{font-size:clamp(15px,1.1vw,19px)}
+.bdau-h{grid-row:1/3;display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr) auto;gap:0 24px;padding:0}.bdau-a{grid-column:1/-1;align-self:stretch;margin:0;padding:clamp(18px,2vw,36px);min-height:240px;position:relative}.bdau-a svg{position:absolute;inset:clamp(18px,2vw,36px);width:auto;height:auto;min-width:calc(100% - 2*clamp(18px,2vw,36px));min-height:calc(100% - 2*clamp(18px,2vw,36px));max-width:calc(100% - 2*clamp(18px,2vw,36px));max-height:calc(100% - 2*clamp(18px,2vw,36px))}.bdau-a svg svg{position:static;min-width:0;min-height:0;max-width:none;max-height:none}.bdau-h .bdau-m{padding:22px 0 24px 28px}.bdau-h>.btn{margin-right:28px;padding:15px 30px;font-size:17px}
+.bdau-t{display:grid;grid-template:1fr auto/minmax(0,1fr) auto;align-items:end;padding:clamp(20px,1.8vw,32px);min-height:190px}.bdau-t .o-ic{grid-column:1/-1;align-self:start;width:clamp(56px,4.6vw,80px);height:clamp(56px,4.6vw,80px);border-radius:16px}.bdau-t .o-ic svg{width:50%;height:50%}.bdau-t>svg{width:26px;height:26px;margin-bottom:4px}}
 .sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:26px 0 12px}.sec-h h2{margin:0}
 /* Học */
 /* Một cột hẹp, dễ đọc */
@@ -412,7 +417,7 @@ details.bl>summary{list-style:none;cursor:pointer}details.bl>summary::-webkit-de
  .bnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:600;color:var(--mute);text-decoration:none;padding:6px 0;border-radius:10px}
  .bnav a.on{color:var(--pri)}.bnav a.on svg{background:var(--pri2);border-radius:999px;padding:3px 12px;width:46px;height:26px}.bnav svg{width:22px;height:22px;padding:3px 0}
  .o-ic.lon{width:48px;height:48px}.hd-i{gap:12px;flex:1 1 300px;align-items:flex-start}.bc .meta span{align-items:flex-start}.bc .meta .ic{margin-top:3px}
-.bdau{gap:12px}.bdau h1{margin:4px 0 4px}.bdau-h{padding:0 16px 16px;gap:14px}.bdau-a{flex-basis:calc(100% + 32px);margin:0 -16px;padding:10px}.bdau-a svg{height:clamp(72px,100vh - 576px,190px)}.bdau-h>.btn{flex:1 1 100%;padding:13px}.bdau-t{padding:14px 16px;gap:14px}.nb .btn.pri{flex:1 1 100%;order:-1}.nb .sp{display:none}
+.bdau{gap:12px}.bdau-h{padding:0 16px 16px;gap:14px}.bdau-a{flex-basis:calc(100% + 32px);margin:0 -16px;padding:10px}.bdau-a svg{height:clamp(72px,100vh - 576px,190px)}.bdau-h>.btn{flex:1 1 100%;padding:13px}.bdau-t{padding:14px 16px;gap:14px}.nb .btn.pri{flex:1 1 100%;order:-1}.nb .sp{display:none}
  .ts-row{grid-template-columns:110px 1fr 40px}.ts-nav [data-ts=next]{order:-1;flex:1 1 100%;padding:13px;font-size:16px}.ts-nav .sp{display:none}.ts-2v,.ds-hs{grid-template-columns:1fr}.ts-dl2{grid-template-columns:1fr}.ts-dl2 dd{margin-bottom:6px}.ts-sub .ts-row{grid-template-columns:110px 1fr 40px}.ds-bars{height:120px}
  .show .ctl{justify-content:center}.ctl .hide-m{display:none}
  .bc{grid-template-columns:56px minmax(0,1fr);gap:12px}.bc-a{grid-column:1/-1;justify-content:flex-start}.bc-d{min-height:58px}.bc-d b{font-size:20px}
@@ -1346,7 +1351,7 @@ const linkDoc=s=>chOf(s.c).secs[0].id==s.id?`#/hoc/c${s.c}`:`#/hoc/${s.id}`;
 /* ---------- Trang đầu: ba việc làm được, mỗi việc một thẻ. Danh sách chi tiết đã có ở từng mục nên không lặp lại ở đây ---------- */
 PAGES[""]=()=>{const t=mucTiep(),c=t&&chOf(t.c),n=CHHOC.filter(chXong).length,moi=!n&&!D.last,bt=buoiToi(),cc=TEN_CC.filter(daGhi).sort((a,b)=>(D.cong[b].t||0)-(D.cong[a].t||0))[0];
  const the=(lop,h,i,ten,mo)=>`<a class="bdau-t ${lop}" href="${h}"><span class="o-ic">${ic(i)}</span><span class="bdau-m"><b>${ten}</b><small>${esc(mo)}</small></span>${ic("right")}</a>`,hinh=c&&ANH_CH[c.k];
- return {t:"Bắt đầu",h:`<div class="bdau"><h1>Bạn muốn làm gì?</h1>
+ return {t:"Bắt đầu",h:`<div class="bdau">
  <a class="bdau-h" href="${t?linkDoc(t):"#/hoc"}">${hinh?`<span class="bdau-a">${svgAnh(hinh.split(" ")[0])}</span>`:""}<span class="bdau-m"><b>${t?(moi?"Học từ đầu":"Học tiếp"):"Xem lại giáo trình"}</b><small>${t?(c.k=="0"?"":esc(c.lab)+". ")+esc(c.t):"Bạn đã học hết các chương."}</small>${n&&t?`<span class="tdo"><span class="bar"><i style="width:${Math.round(n/CHHOC.length*100)}%"></i></span><span>${n}/${CHHOC.length} chương</span></span>`:""}</span><span class="btn">${ic("play")} ${t?(moi?"Vào học":"Đọc tiếp"):"Mở"}</span></a>
  ${the("m5",bt?"#/day/"+bt.id:"#/day","day",bt?"Dạy buổi kế tiếp":"Dạy",bt?bt.ten||"Buổi học":"Soạn buổi dạy và trình chiếu")}
  ${the("m2",cc?"#/cong-cu/"+encodeURIComponent(cc):"#/cong-cu","tool",cc?"Làm tiếp công cụ":"Công cụ",cc||"Điền phiếu cho việc kinh doanh của bạn")}</div>`}};
