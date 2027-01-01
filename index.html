@@ -86,10 +86,12 @@ table.t td:first-child{font-weight:500}
 
 /* Trang chủ */
 /* Thẻ xám có dải đỏ ở góc, giống đầu trang của bộ slide */
-.hero{background:linear-gradient(90deg,#f6cfcf 0 18%,#e87f7f 18% 50%,var(--pri) 50%) no-repeat right top/42% 14px,#e2e1e1;border-radius:8px;padding:40px 28px 28px;display:flex;gap:20px 28px;align-items:center;flex-wrap:wrap}
-.hero-m{flex:1;min-width:220px}.hero small{color:var(--pri3);font-size:14px;font-weight:600}.hero h2{font-size:22px;margin:4px 0 2px}.hero p{margin:0;color:var(--ink2)}
-.hero-p{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:14px;color:var(--ink2);white-space:nowrap}.hero-p .bar{flex:1;max-width:280px;background:#fff}
-.hero .btn{padding:12px 22px;border-color:var(--pri);background:var(--pri);color:#fff}.hero .btn:hover{background:var(--pri3)}
+/* Trang bắt đầu */
+.bdau{max-width:640px;margin:0 auto;display:grid;gap:14px}.bdau h1{text-align:center;margin:12px 0 10px}.bdau a{color:inherit;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:12px;transition:border-color .15s,box-shadow .15s}.bdau a:hover{border-color:var(--pri4);box-shadow:var(--sh2)}
+.bdau b{display:block;font-size:18px;line-height:1.35}.bdau small{display:block;font-size:15px;color:var(--mute);line-height:1.45}.bdau-m{flex:1;min-width:0}
+.bdau-h{display:flex;flex-wrap:wrap;align-items:center;gap:16px 20px;padding:0 20px 20px;overflow:hidden}.bdau-a{flex:0 0 calc(100% + 40px);margin:0 -20px;padding:14px;background:#fff;border-bottom:1px solid var(--line)}.bdau-a svg{display:block;width:100%;height:210px}
+.bdau-h>.btn{padding:12px 22px;border-color:var(--pri);background:var(--pri);color:#fff}.bdau-h:hover>.btn{background:var(--pri3)}.bdau .tdo{margin-top:8px}
+.bdau-t{display:flex;align-items:center;gap:16px;padding:16px 20px}.bdau-t>svg{width:20px;height:20px;flex:none;color:var(--mute)}
 .sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:26px 0 12px}.sec-h h2{margin:0}
 /* Học */
 /* Một cột hẹp, dễ đọc */
@@ -406,7 +408,7 @@ details.bl>summary{list-style:none;cursor:pointer}details.bl>summary::-webkit-de
  .bnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:600;color:var(--mute);text-decoration:none;padding:6px 0;border-radius:10px}
  .bnav a.on{color:var(--pri)}.bnav a.on svg{background:var(--pri2);border-radius:999px;padding:3px 12px;width:46px;height:26px}.bnav svg{width:22px;height:22px;padding:3px 0}
  .o-ic.lon{width:48px;height:48px}.hd-i{gap:12px;flex:1 1 300px;align-items:flex-start}.bc .meta span{align-items:flex-start}.bc .meta .ic{margin-top:3px}
-.hero{padding:32px 20px 20px}.hero .btn{width:100%}.nb .btn.pri{flex:1 1 100%;order:-1}.nb .sp{display:none}
+.bdau{gap:12px}.bdau h1{margin:4px 0 4px}.bdau-h{padding:0 16px 16px;gap:14px}.bdau-a{flex-basis:calc(100% + 32px);margin:0 -16px;padding:10px}.bdau-a svg{height:clamp(72px,100vh - 576px,190px)}.bdau-h>.btn{flex:1 1 100%;padding:13px}.bdau-t{padding:14px 16px;gap:14px}.nb .btn.pri{flex:1 1 100%;order:-1}.nb .sp{display:none}
  .ts-row{grid-template-columns:110px 1fr 40px}.ts-nav [data-ts=next]{order:-1;flex:1 1 100%;padding:13px;font-size:16px}.ts-nav .sp{display:none}.ts-2v,.ds-hs{grid-template-columns:1fr}.ts-dl2{grid-template-columns:1fr}.ts-dl2 dd{margin-bottom:6px}.ts-sub .ts-row{grid-template-columns:110px 1fr 40px}.ds-bars{height:120px}
  .show .ctl{justify-content:center}.ctl .hide-m{display:none}
  .bc{grid-template-columns:56px minmax(0,1fr);gap:12px}.bc-a{grid-column:1/-1;justify-content:flex-start}.bc-d{min-height:58px}.bc-d b{font-size:20px}
@@ -591,10 +593,10 @@ const nap={};function napJs(src){return nap[src]||(nap[src]=new Promise((ok,no)=
 const ui={q:"",loc:"all",slide:0};
 const route=()=>location.hash.replace(/^#\/?/,"").split("/").map(decodeURIComponent);
 const go=h=>{location.hash=h};
-const TABS=[["","home","Trang chủ"],["hoc","book","Học"],["cong-cu","tool","Công cụ"],["day","day","Dạy"]];
+const TABS=[["","home","Bắt đầu"],["hoc","book","Học"],["cong-cu","tool","Công cụ"],["day","day","Dạy"]];
 function khung(){
  const muc=TABS.map(([h,i,t])=>`<a href="#/${h}" data-nav="${h}">${ic(i)}<span>${t}</span></a>`).join("");
- return `<div class="app"><aside class="side"><a class="brand" href="#/" aria-label="Trainer, trang chủ">KD</a>
+ return `<div class="app"><aside class="side"><a class="brand" href="#/" aria-label="Trainer, về trang bắt đầu">KD</a>
  <nav class="nav" aria-label="Mục chính">${muc}</nav>
  <button class="side-c" data-a="caiDat">${ic("gear")}<span>Cài đặt</span></button></aside>
  <div class="cot"><header class="top"><div class="srch" role="search">${ic("search")}<input id="q" type="search" placeholder="Tìm mục học, công cụ…" aria-label="Tìm mục học, công cụ" autocomplete="off"><div class="res" id="qres" hidden></div></div>
@@ -1329,18 +1331,14 @@ const chXong=c=>!traCuu(c)&&tiLe(c.k)==1;
 const mucTiep=()=>{const l=secById(D.last),c=l&&chOf(l.c);if(c&&!traCuu(c)&&!chXong(c))return l;const k=CHHOC.find(c=>!chXong(c));return k&&secById((k.secs.find(s=>!daXong(s.id))||k.secs[0]).id)};
 /* Đang ở mục đầu thì mở từ đầu chương */
 const linkDoc=s=>chOf(s.c).secs[0].id==s.id?`#/hoc/c${s.c}`:`#/hoc/${s.id}`;
-function theTiep(){const t=mucTiep(),n=CHHOC.filter(chXong).length,moi=!n&&!D.last,c=t&&chOf(t.c),dau=c&&c.secs[0].id==t.id;
- return `<section class="hero"><div class="hero-m"><small>${t?(moi?"Bắt đầu học":"Đang học"):"Hoàn thành"}</small><h2>${t?esc(c.t):"Bạn đã học hết giáo trình"}</h2><p>${t?esc(c.lab)+(dau?"":` · đang đọc: ${esc(t.t)}`):"Giờ là lúc chuẩn bị dạy."}</p>
- <div class="hero-p"><div class="bar"><i style="width:${Math.round(n/CHHOC.length*100)}%"></i></div><span>Xong ${n}/${CHHOC.length} chương</span></div></div>
- ${t?`<a class="btn" href="${linkDoc(t)}">${ic("play")} ${moi?"Bắt đầu":"Đọc tiếp"}</a>`:`<a class="btn" href="#/day">${ic("day")} Chuẩn bị dạy</a>`}</section>`}
 
-/* ---------- Trang chủ: học tiếp, buổi dạy sắp tới, công cụ ---------- */
-PAGES[""]=()=>{const bt=buoiToi(),h=today(),t=mucTiep();
- const gan=TEN_CC.filter(daGhi).sort((a,b)=>(D.cong[b].t||0)-(D.cong[a].t||0)).slice(0,3),theo=TEN_CC.filter(n=>t&&chCC(n)==(+t.c||1)).slice(0,3),cc=gan.length?gan:theo;
- return {t:"Trang chủ",h:`<div class="hd"><div><h1>${thu(h)}, ${dmy(h)}</h1></div></div>${theTiep()}
- <div class="sec-h"><h2>Buổi dạy sắp tới</h2>${B().length?`<a class="sm" href="#/day">Tất cả buổi dạy</a>`:""}</div>
- ${bt?theBuoi(bt,true):`<div class="card row"><span class="mute" style="flex:1">${B().length?"Đã dạy xong các buổi đã tạo.":"Chưa có buổi dạy nào."}</span><button class="btn" data-a="buoiMoi">＋ Tạo buổi dạy</button></div>`}
- ${cc.length?`<div class="sec-h"><h2>${gan.length?"Công cụ đang làm":"Công cụ của chương đang học"}</h2><a class="sm" href="#/cong-cu">Tất cả công cụ</a></div><div class="tlc">${cc.map(theCC).join("")}</div>`:""}`}};
+/* ---------- Trang đầu: ba việc làm được, mỗi việc một thẻ. Danh sách chi tiết đã có ở từng mục nên không lặp lại ở đây ---------- */
+PAGES[""]=()=>{const t=mucTiep(),c=t&&chOf(t.c),n=CHHOC.filter(chXong).length,moi=!n&&!D.last,bt=buoiToi(),cc=TEN_CC.filter(daGhi).sort((a,b)=>(D.cong[b].t||0)-(D.cong[a].t||0))[0];
+ const the=(lop,h,i,ten,mo)=>`<a class="bdau-t ${lop}" href="${h}"><span class="o-ic">${ic(i)}</span><span class="bdau-m"><b>${ten}</b><small>${esc(mo)}</small></span>${ic("right")}</a>`,hinh=c&&ANH_CH[c.k];
+ return {t:"Bắt đầu",h:`<div class="bdau"><h1>Bạn muốn làm gì?</h1>
+ <a class="bdau-h" href="${t?linkDoc(t):"#/hoc"}">${hinh?`<span class="bdau-a">${svgAnh(hinh.split(" ")[0])}</span>`:""}<span class="bdau-m"><b>${t?(moi?"Học từ đầu":"Học tiếp"):"Xem lại giáo trình"}</b><small>${t?(c.k=="0"?"":esc(c.lab)+". ")+esc(c.t):"Bạn đã học hết các chương."}</small>${n&&t?`<span class="tdo"><span class="bar"><i style="width:${Math.round(n/CHHOC.length*100)}%"></i></span><span>${n}/${CHHOC.length} chương</span></span>`:""}</span><span class="btn">${ic("play")} ${t?(moi?"Vào học":"Đọc tiếp"):"Mở"}</span></a>
+ ${the("m5",bt?"#/day/"+bt.id:"#/day","day",bt?"Dạy buổi kế tiếp":"Dạy",bt?bt.ten||"Buổi học":"Soạn buổi dạy và trình chiếu")}
+ ${the("m2",cc?"#/cong-cu/"+encodeURIComponent(cc):"#/cong-cu","tool",cc?"Làm tiếp công cụ":"Công cụ",cc||"Điền phiếu cho việc kinh doanh của bạn")}</div>`}};
 
 /* ---------- Học: danh sách chương, từ trên xuống dưới ---------- */
 const NHOM=[["Mười chương kinh doanh",["MO","A"]],["Nghề cố vấn",["B"]],["Phụ lục để tra cứu",["PL"]]];
