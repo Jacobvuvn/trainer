@@ -511,11 +511,12 @@ input.h1in:not([type=checkbox]):not(:focus):not(:hover){border-color:transparent
 .rm-nx .sl{max-width:46%}
 /* Mã QR nối điện thoại */
 .qr{background:#fff;padding:10px;border-radius:12px;border:1px solid var(--line);line-height:0;flex:none;width:max-content}.qr img{display:block}
-.qrto{position:absolute;inset:0;z-index:20;background:var(--bg);color:var(--ink);display:grid;place-items:center;text-align:center;padding:20px;overflow:auto;cursor:default}.qrto h2{margin:0 0 20px;font-size:clamp(22px,3.4vw,38px)}.qrto .qr{margin:0 auto 18px;padding:18px}.qrto .qr img,.qrto .qr canvas{width:min(52vh,74vw,460px);height:auto}.qrto p{margin:0 0 12px;font-size:17px}
-.cqr{display:grid;gap:8px}.cqr .btn{justify-content:flex-start;text-align:left}.cqr small{display:block;font-weight:400;color:var(--mute)}
+.qrto{position:fixed;inset:0;z-index:130;background:var(--bg);color:var(--ink);display:grid;place-items:center;text-align:center;padding:20px;overflow:auto;cursor:default}.qrto h2{margin:0 0 20px;font-size:clamp(22px,3.4vw,38px)}.qrto .qr{margin:0 auto 18px;padding:18px}.qrto .qr img,.qrto .qr canvas{width:min(52vh,74vw,460px);height:auto}.qrto p{margin:0 0 12px;font-size:17px}
+.qrto p{max-width:640px;margin-left:auto;margin-right:auto}
+#thNoi{position:sticky;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);display:flex;align-items:center;gap:8px;padding:8px 14px}#thNoi .castbar{flex:1;min-width:0;color:var(--ink);padding:0}#thNoi .castbar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .chon{user-select:all;overflow-wrap:anywhere}
 #mcQ{margin:18px auto 10px}.xa .rm-top [data-a=chieuSo].rm-ib{display:none}
-@media (max-width:820px){.sb-qr{display:none}}
+@media (max-width:820px){.sb-qr{display:none}#thNoi{position:fixed;left:0;right:0;bottom:calc(65px + env(safe-area-inset-bottom))}.xa .page{padding-bottom:150px}.xa .toast{bottom:calc(130px + env(safe-area-inset-bottom));width:max-content}}
 @media (max-width:820px){.rm-ib.chu span{display:none}}@media (min-width:821px){.rm-ib.chu{grid-auto-flow:column;width:auto;padding:0 14px;gap:8px;font-weight:600}}
 
 
@@ -545,7 +546,7 @@ const KEY="tv2";
 const def=()=>({v:1,xong:{},note:{},kt:{},last:"",lich:{},lcfg:{gio:"19:00",phut:120},tap:[],cong:{},cfg:{}});
 function load(){try{const o=JSON.parse(localStorage.getItem(KEY));return o&&typeof o=="object"?Object.assign(def(),o):def()}catch(e){return def()}}
 let D=load();
-function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){toast("Không lưu được. Bộ nhớ trình duyệt có thể đã đầy.")}}
+function save(){if(!KX.chung)try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){toast("Không lưu được. Bộ nhớ trình duyệt có thể đã đầy.")}khoDoi()}
 let tt;function toast(m){let t=$(".toast");if(!t){t=document.createElement("div");t.className="toast";t.setAttribute("role","status");document.body.appendChild(t)}t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2600)}
 
 /* Chỉ mục mục học */
@@ -1714,11 +1715,11 @@ PAGES.day=([x])=>{if(x&&buoiById(x))return trangBuoi(x);const a=dsBuoi(),bt=buoi
  const xong=a.filter(b=>b.xong).reverse();
  const the=b=>theBuoi(b,b===bt);
  const thang=l=>{let t="",o="";l.forEach(b=>{const m=b.d.slice(0,7);if(m!=t){t=m;o+=`<div class="bl-m">Tháng ${+m.slice(5)}/${m.slice(0,4)}</div>`}o+=the(b)});return o};
- return {t:"Dạy",h:`<div class="hd"><div><h1>Dạy</h1></div><button class="btn pri" data-a="buoiMoi">＋ Tạo buổi dạy</button></div>
+ return {t:"Dạy",h:`<div class="hd"><div><h1>Dạy</h1></div><div class="row">${KX.chung?"":`<button class="btn" data-a="hienQR" id="nutDT">${ic("qr")} <span>${chuDT()}</span></button>`}<button class="btn pri" data-a="buoiMoi">＋ Tạo buổi dạy</button></div></div>
  ${a.length?`${nhom.filter(g=>g[1].length).map(([t,l,k])=>`<section class="bl ${k}"><div class="bl-h"><h2>${t}</h2><span class="tag mu">${l.length} buổi</span></div>${k=="thang"?thang(l):l.map(the).join("")}</section>`).join("")}
  ${xong.length?`<details class="bl"><summary class="bl-h"><h2>Đã dạy</h2><span class="tag mu">${xong.length} buổi</span></summary>${xong.map(the).join("")}</details>`:""}`
  :`<div class="card bl-empty"><h3>Chưa có buổi dạy nào</h3><ol><li>Bấm <b>Tạo buổi dạy</b>, chọn ngày giờ.</li><li>Chọn bài muốn dạy ở bất kỳ chương nào, thêm slide, video, tài liệu của bạn, rồi kéo để xếp thứ tự.</li><li>Đến giờ, bấm <b>Bắt đầu dạy</b>.</li></ol><button class="btn pri" data-a="buoiMoi">＋ Tạo buổi dạy</button></div>`}
- ${lichSuTap()}<p class="lmc"><button class="btn sm gh" data-a="lamManChieu">${ic("qr")} Máy này chiếu, điện thoại điều khiển</button></p>`}};
+ ${lichSuTap()}${KX.chung?"":`<p class="lmc"><button class="btn sm gh" data-a="lamManChieu">${ic("cast")} Dùng máy này làm màn chiếu cho máy khác</button></p>`}`}};
 const lichSuTap=()=>{const a=D.tap.slice().reverse();return a.length?gap(`Lịch sử tập giảng · ${a.length} lần`,`<div class="tw"><table class="t"><thead><tr><th>Ngày</th><th>Mục</th><th>Thời gian</th><th>Rõ ý</th><th>Đúng giờ</th><th>Có hỏi lớp</th><th>Ghi chú</th></tr></thead><tbody>${a.slice(0,30).map(t=>`<tr><td>${dmy(t.d)}</td><td><a href="#/hoc/${t.id}">${t.id}</a></td><td>${mmss(t.giay)} / ${t.dk}′</td><td>${t.r?.ro||"–"}/5</td><td>${t.r?.gio||"–"}/5</td><td>${t.r?.hoi||"–"}/5</td><td>${esc(t.note||"")}</td></tr>`).join("")}</tbody></table></div>`):""};
 const buoiTrang=()=>route()[0]=="day"?buoiById(route()[1]):null;
 document.addEventListener("change",e=>{const t=e.target;
@@ -1759,11 +1760,11 @@ A.tgLuu=()=>{if(!TG)return;if(!TG.giay){toast("Bấm Bắt đầu và giảng th
 const TEP={db:null,url:new Map(),pdf:null,huy:0};
 const moKho=()=>TEP.db||(TEP.db=new Promise((ok,no)=>{const r=indexedDB.open("tv2_tep",1);r.onupgradeneeded=()=>r.result.createObjectStore("tep",{keyPath:"id"});r.onsuccess=()=>ok(r.result);r.onerror=()=>{TEP.db=null;no(r.error)}}));
 async function khoTep(che,f){const db=await moKho();return new Promise((ok,no)=>{const t=db.transaction("tep",che),r=f(t.objectStore("tep"));t.oncomplete=()=>ok(r&&r.result);t.onerror=t.onabort=()=>no(t.error)})}
-async function luuTep(b,ten){const id=uid();
+async function luuTep(b,ten){if(KX.chung)return guiMay(b);const id=uid();
  try{await khoTep("readwrite",s=>s.put({id,b,ten,luc:Date.now()}))}
  catch(e){throw new Error(e&&e.name=="QuotaExceededError"?"Bộ nhớ trình duyệt đã đầy, không lưu được tệp này.":"Trình duyệt không cho lưu tệp. Đừng dùng cửa sổ ẩn danh.")}
  TEP.url.set(id,URL.createObjectURL(b));navigator.storage?.persist?.().catch(()=>{});return id}
-async function urlTep(id){if(!id)return "";if(TEP.url.has(id))return TEP.url.get(id);let r;try{r=await khoTep("readonly",s=>s.get(id))}catch(e){}if(!r)return "";
+async function urlTep(id){if(!id)return "";if(TEP.url.has(id))return TEP.url.get(id);if(KX.chung)return xinAnh(id);let r;try{r=await khoTep("readonly",s=>s.get(id))}catch(e){}if(!r)return "";
  if(!TEP.url.has(id))TEP.url.set(id,URL.createObjectURL(r.b));return TEP.url.get(id)}
 /* Ảnh lấy từ kho: có sẵn thì gắn ngay, chưa có thì gắn sau khi đọc xong */
 const anhTep=(id,alt="")=>`<img data-mid="${esc(id)}" alt="${esc(alt)}" ${TEP.url.has(id)?`src="${TEP.url.get(id)}"`:""}>`;
@@ -1943,7 +1944,7 @@ function trangBuoi(id){const b=buoiById(id);if(choNghi===b&&!SH){choNghi=null;xe
   <div class="tlr-c"><label class="tlr-p"><input type="number" min="0" step="5" inputmode="numeric" data-mf="${j}|ph" value="${+m.ph||0}" aria-label="Số phút: ${esc(tenPhan(m))}"><span>′</span></label>${ds.length>1&&m.l!="nghi"?chonNg(b,m,j,ds):""}</div></div>${on&&!RONG.matches?`<div class="ctp">${chiTiet(b,j)}</div>`:""}`};
  return {t:`Buổi ${n} · ${b.ten}`,h:`<a class="lui" href="#/day">${ic("left")} Các buổi dạy</a>
  <div class="hd"><div style="flex:1;min-width:240px"><input class="h1in" data-bf="ten" value="${b.ten=="Buổi học"?"":esc(b.ten)}" placeholder="Buổi học" aria-label="Tên buổi"></div>
- <button class="btn sb-qr" data-a="chieuQR" data-v="${b.id}" ${b.muc.length?"":"disabled"}>${ic("qr")} Chiếu, điều khiển bằng điện thoại</button>
+ ${KX.chung?"":`<button class="btn sb-qr" data-a="chieuQR" data-v="${b.id}" ${b.muc.length?"":"disabled"}>${ic("qr")} Chiếu, điều khiển bằng điện thoại</button>`}
  <button class="btn pri sb-go" data-a="chieu" data-v="${b.id}" ${b.muc.length?"":"disabled"}>${ic("play")} Bắt đầu dạy</button></div>
  <div class="sb-tt"><label class="fld"><span>Ngày</span><input type="date" data-bf="d" value="${esc(b.d||"")}"></label>
  <label class="fld"><span>Bắt đầu</span><input type="time" data-bf="gio" value="${esc(b.gio||"19:00")}"></label>
@@ -2098,7 +2099,7 @@ async function nhanTep(b,fs,vao){const la=fs.filter(f=>!loaiTep(f)),ok=fs.filter
  TEP.huy=0;hop("Đang thêm tệp",`<p id="tpT">Đang đọc…</p>`,`<button class="btn" data-a="dongHop">Hủy</button>`);hopDong=()=>{TEP.huy=1};const bao=t=>{const e=$("#tpT");if(e)e.textContent=t};
  const ra=[],nhac=[];
  for(const f of ok){if(TEP.huy)break;const k=loaiTep(f);bao(f.name);
-  try{if(k=="pdf"||k=="ppt")ra.push(...(await(k=="pdf"?trangPdf:trangPpt)(f,bao)).map(x=>({id:uid(),...x})));
+  try{if(KX.chung&&(k=="nhac"||k=="video"))throw new Error("Tệp nhạc, video thì thêm trên máy tính. Trên điện thoại hãy dùng Link video.");if(k=="pdf"||k=="ppt")ra.push(...(await(k=="pdf"?trangPdf:trangPpt)(f,bao)).map(x=>({id:uid(),...x})));
    else if(k=="anh")ra.push({id:uid(),k,m:await luuTep(await thuNho(f),f.name),n:TENTEP(f)});
    else if(k=="nhac")nhac.push({t:TENTEP(f),mid:await luuTep(f,f.name)});
    else{const u=URL.createObjectURL(f);let i;try{i=await doVideo(u)}finally{URL.revokeObjectURL(u)}ra.push({id:uid(),k:"video",t:TENTEP(f),mid:await luuTep(f,f.name),dl:Math.round(i.d),...(i.px?{px:await luuTep(i.px,f.name)}:{})})}}
@@ -2108,7 +2109,7 @@ async function nhanTep(b,fs,vao){const la=fs.filter(f=>!loaiTep(f)),ok=fs.filter
  if(nhac.length){const dau=!(b.nhac||[]).length;b.nhac=[...(b.nhac||[]),...nhac];if(dau)b.muc.forEach(m=>{if(m.l=="nghi")m.nh=1});save();if(!ra.length){ui.mp=`${b.id}|nhac`;render()}}
  if(ra.length){if(vao&&b.muc.includes(vao.m))chenSlide(b,vao.m,ra,vao.sau);else them(b,[{l:"tai",t:TENTEP(ok.find(f=>loaiTep(f)!="nhac")),ph:10,sl:ra}]);if(!loi)toast(`Đã thêm ${ra.length} slide`)}
  if(loi)toast(loi)}
-A.nhacThem=()=>{const b=buoiTrang();if(b)chonTep("audio/*,.mp3,.m4a,.wav,.ogg",1,f=>nhanTep(b,f.filter(x=>loaiTep(x)=="nhac")))};
+A.nhacThem=()=>{if(KX.chung)return toast("Nhạc nền thì thêm trên máy tính.");const b=buoiTrang();if(b)chonTep("audio/*,.mp3,.m4a,.wav,.ogg",1,f=>nhanTep(b,f.filter(x=>loaiTep(x)=="nhac")))};
 A.nhacBo=i=>{const b=buoiTrang();if(!b)return;boTep(b.nhac.splice(+i,1).map(x=>x.mid));save();render()};
 /* Thả tệp từ máy: lên một slide thì vào ngay sau slide đó, lên một dòng timeline thì vào cuối phần đó, chỗ khác thì vào phần đang mở */
 const keoTep=e=>!SH&&!$("#mask")&&buoiTrang()&&[...(e.dataTransfer?.types||[])].includes("Files"),dichTha=t=>t.closest?.(".sc")||t.closest?.(".tlr")||t.closest?.(".scs")||$(".scs")||$(".sb-l"),boTha=()=>$$(".tha").forEach(x=>x.classList.remove("tha"));
@@ -2140,7 +2141,7 @@ function moShow(v,che="day"){const[bid,x]=String(v).split(":"),b=buoiById(bid);i
 A.dayTuDau=v=>{localStorage.removeItem(DANG);dongHop();batShow(buoiById(v),0,"day")};
 A.dayTiep=v=>{const g=docDang();dongHop();batShow(buoiById(v),g.i,"day",Date.now()-(g.luc-g.bd),g.bu||0)};
 /* bu: số giây timeline đã bỏ qua khi bấm "Dạy từ đây", để nhịp giờ tính đúng từ phần đó */
-function batShow(b,i,che,bd=0,bu){dongShow();const it0=deckBuoi(b)[i]?.it;SH={bid:b.id,i,che,bd,bu:bu??(i>0&&it0>0?b.muc.slice(0,it0).reduce((a,m)=>a+(+m.ph||0),0)*60:0),it:null,vao:Date.now(),sl:null,den:false,ng:false};nhacNap(b);
+function batShow(b,i,che,bd=0,bu){dongShow(che=="xem");const it0=deckBuoi(b)[i]?.it;SH={bid:b.id,i,che,bd,bu:bu??(i>0&&it0>0?b.muc.slice(0,it0).reduce((a,m)=>a+(+m.ph||0),0)*60:0),it:null,vao:Date.now(),sl:null,den:false,ng:false};nhacNap(b);
  const el=document.createElement("div");el.className="show";el.id="show";el.setAttribute("role","dialog");el.setAttribute("aria-label","Màn dạy");el.style.setProperty("--rmf",(+localStorage.getItem("tv2_rmco")||16)+"px");el.innerHTML=khungDay(b);
  document.body.appendChild(el);document.body.style.overflow="hidden";document.activeElement?.blur();if(!KX.ma)castMo();veShow();SH.tick=setInterval(capGio,1000);giuManHinh();if(CAST.muonQR){CAST.muonQR=false;A.hienQR()}}
 async function giuManHinh(){try{if(SH&&navigator.wakeLock)SH.wl=await navigator.wakeLock.request("screen")}catch(e){}}
@@ -2194,19 +2195,20 @@ function veShow(){const el=$("#show");if(!el||!SH)return;const b=buoiById(SH.bid
  const dg=$$(".dg",nd);dg.forEach((x,n)=>{const on=dg.length>1&&!s.an&&x.dataset.d==s.d;x.classList.toggle("on",on);if(on&&!s.gc)nd.scrollTop=n?nd.scrollTop+x.getBoundingClientRect().top-nd.getBoundingClientRect().top-12:0});
  if(!KX.ma)try{s.it==-2?localStorage.removeItem(DANG):SH.bd&&localStorage.setItem(DANG,JSON.stringify({bid:b.id,i,bd:SH.bd,bu:SH.bu,luc:Date.now()}))}catch(e){}
  capGio();KX.ma?xaGui():dayCast()}
-function dongShow(){const el=$("#show");if(!SH&&!el)return;if(SH)castOff();goVideo();nhacTat();if(el){el.remove();document.body.style.overflow=""}if(SH){clearInterval(SH.tick);clearTimeout(SH.hi);try{SH.wl&&SH.wl.release()}catch(e){}SH=null}if(document.fullscreenElement)document.exitFullscreen?.().catch(()=>{})}
-A.chieu=v=>{CAST.muonQR=false;moShow(v)};A.dongShow=()=>KX.ma?location.href=goc():dongShow();
+function dongShow(giu){const el=$("#show");if(!SH&&!el)return;if(SH)castOff();goVideo();nhacTat();if(el){el.remove();document.body.style.overflow=""}if(SH){clearInterval(SH.tick);clearTimeout(SH.hi);try{SH.wl&&SH.wl.release()}catch(e){}SH=null}if(!giu&&document.fullscreenElement)document.exitFullscreen?.().catch(()=>{})}
+A.chieu=v=>{if(KX.chung)return xaChieu(v);CAST.muonQR=false;moShow(v)};
+A.dongShow=()=>{if(KX.chung){KX.an=true;dongShow();KX.b=null;KX.j="";veThanh();return}KX.ma?location.href=goc():dongShow()};
 A.xongBuoi=()=>{const b=buoiById(SH.bid);dongShow();A.daDay(b.id)};
 /* Màn điều khiển đi qua cả bước không có slide; khi xem slide cỡ lớn thì bỏ qua */
 A.toi=()=>{if(!SH)return;const S=deckBuoi(buoiById(SH.bid));let i=SH.i+1;if(SH.che!="day"){while(S[i]?.an)i++;if(!S[i])return}if(i>=S.length)return;SH.i=i;veShow()};
 A.lui=()=>{if(!SH)return;const S=deckBuoi(buoiById(SH.bid));SH.i=Math.max(0,SH.che=="day"?SH.i-1:hien(S,Math.max(0,hien(S,SH.i)-1)));veShow()};
-A.cheDo=()=>{if(!SH)return;SH.che=SH.che=="day"?"xem":"day";SH.im=false;if(SH.che=="xem"){if(innerWidth>820)$("#show").requestFullscreen?.().catch(()=>{});hienThanh()}else{A.dongQR();if(document.fullscreenElement)document.exitFullscreen?.().catch(()=>{})}veShow()};
+A.cheDo=()=>{if(!SH)return;SH.che=SH.che=="day"?"xem":"day";SH.im=false;if(SH.che=="xem"){if(innerWidth>820&&!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch(()=>{});hienThanh()}else{A.dongQR();if(document.fullscreenElement)document.exitFullscreen?.().catch(()=>{})}veShow()};
 A.bamSlide=()=>{if(!SH)return;if(SH.den)return A.den();if(PV&&!PV.loi&&!PV.ngoai&&!PV.tu)return A.vdChay();if(SH.che=="xem"){if(!$("#show").classList.contains("ngang"))A.toi()}else A.cheDo()};
 A.den=()=>{if(SH){SH.den=!SH.den;if(SH.den&&PV?.chay)A.vdChay();veShow()}};
 A.ngang=()=>{SH.ng=!SH.ng;veShow()};
 A.rmCo=v=>{const c=Math.min(24,Math.max(13,(+localStorage.getItem("tv2_rmco")||16)+ +v));localStorage.setItem("tv2_rmco",c);$("#show").style.setProperty("--rmf",c+"px")};
 A.nhayPhan=j=>{const b=buoiById(SH.bid),k=deckBuoi(b).findIndex(s=>s.it==+j);if(k>=0){SH.i=k;veShow()}};
-A.toanMan=()=>{if(document.fullscreenElement)document.exitFullscreen();else $("#show").requestFullscreen?.().catch(()=>{})};
+A.toanMan=()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().catch(()=>{})};
 /* Ở slide cỡ lớn, thanh nút tự ẩn sau vài giây để lớp không thấy */
 function hienThanh(){if(!SH)return;clearTimeout(SH.hi);if(SH.im){SH.im=false;$("#show").classList.remove("im")}SH.hi=setTimeout(()=>{if(SH&&SH.che=="xem"&&!$(".ctl:hover")){SH.im=true;$("#show").classList.add("im")}},2600)}
 document.addEventListener("pointermove",e=>{if(SH?.che=="xem"&&(Math.abs(e.movementX)+Math.abs(e.movementY)>1||e.pointerType!="mouse"))hienThanh()},{passive:true});
@@ -2230,7 +2232,7 @@ document.addEventListener("touchend",e=>{if(!SH||tx==null)return;const d=e.chang
    - Máy khác: máy đó mở ?phong=MÃ, nối qua Firebase Realtime Database, nhánh mentor_cast/tr_MÃ.
    - Điện thoại điều khiển: quét mã QR mở ?dk=MÃ, vào cùng phòng, hiện đúng màn dạy và gửi lệnh về máy dạy.
    Nhánh con: dk (máy dạy ghi: buổi, bước, che màn, video), tt (màn chiếu báo về: còn sống, thiếu tệp nào, phím bấm), day (máy dạy còn trong phòng), dx/<máy> (điện thoại: lệnh, ảnh còn thiếu), tep (ảnh trang PPT/PDF, chỉ nằm tạm tới khi các máy nhận xong).
-   Ghi chú riêng của người dạy và nhạc không bao giờ được gửi đi. */
+   Ghi chú riêng của người dạy và nhạc không nằm trong các nhánh này. Điện thoại quét mã QR còn dùng chung cả bộ bài: xem 5-chung.js. */
 const FB_V="10.12.2",FB_JS=[`https://www.gstatic.com/firebasejs/${FB_V}/firebase-app-compat.js`,`https://www.gstatic.com/firebasejs/${FB_V}/firebase-database-compat.js`];
 const CAST={bc:null,ref:null,ma:"",conn:false,lech:0,loi:"",ts:0,gui:"",tt:null,luc:0,thay:false,ph:null,tep:new Map(),vn:0,vc:false,cu:0,hen:0,w:null,rieng:false,xin:{},xn:{}};
 const QR_JS="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";
@@ -2256,17 +2258,17 @@ function castMo(){if(!CAST.bc){CAST.bc=new BroadcastChannel("tr_man2");CAST.bc.o
  if(!CAST.ref&&g&&g.ma&&Date.now()-g.luc<864e5)noiPhong(g.ma,g.rieng).catch(()=>{})}
 /* rieng: phòng của chính máy này, mở cho điện thoại; điện thoại đang nối tự theo khi đổi phòng */
 async function noiPhong(ma,rieng){ngatPhong(ma);CAST.ma=ma;CAST.rieng=!!rieng;CAST.loi="";const db=await fbDb();if(CAST.ma!==ma)return;const ref=CAST.ref=db.ref(duongPhong(ma));CAST.gui="";CAST.db=db;
- db.ref(".info/connected").on("value",s=>{CAST.conn=!!s.val();if(CAST.conn&&CAST.ref===ref){CAST.gui="";CAST.tep.clear();ref.child("tep").onDisconnect().remove();ref.child("day").onDisconnect().remove();ref.child("day").set(true).catch(()=>{});dayCast(1)}veCast()});
+ db.ref(".info/connected").on("value",s=>{CAST.conn=!!s.val();if(CAST.conn&&CAST.ref===ref){CAST.gui="";CAST.tep.clear();ref.child("tep").onDisconnect().remove();ref.child("day").onDisconnect().remove();ref.child("kho").onDisconnect().remove();khoLai();ref.child("day").set(true).catch(()=>{});dayCast(1)}veCast()});
  let dauX=true;ref.child("dx").on("value",s=>{nhanXa(s.val()||{},dauX);dauX=false},()=>{});
- db.ref(".info/serverTimeOffset").on("value",s=>{CAST.lech=+s.val()||0});
+ db.ref(".info/serverTimeOffset").on("value",s=>{CAST.lech=+s.val()||0});khoMo(ref).catch(()=>{});
  let dau=true;ref.child("tt").on("value",s=>{const v=s.val();if(dau){dau=false;return}/* lần đầu là giá trị cũ còn lưu */if(v)nhanTt(v,1)},e=>{CAST.loi="Không vào được phòng: "+(e?.message||"lỗi quyền");veCast()})}
-function ngatPhong(moi){const r=CAST.ref;if(r){r.child("tt").off();r.child("dx").off();CAST.db.ref(".info/connected").off();CAST.db.ref(".info/serverTimeOffset").off();if(CAST.conn){r.child("dk").set({off:true,ts:tsMoi(),...(moi&&moi!=CAST.ma?{chuyen:moi}:{})}).catch(()=>{});r.child("day").remove().catch(()=>{});r.child("tep").remove().catch(()=>{})}}
+function ngatPhong(moi){const r=CAST.ref;if(r){goNghe(r);CAST.db.ref(".info/connected").off();CAST.db.ref(".info/serverTimeOffset").off();if(CAST.conn){r.child("dk").set({off:true,ts:tsMoi(),...(moi&&moi!=CAST.ma?{chuyen:moi}:{})}).catch(()=>{});r.child("day").remove().catch(()=>{});["tep","kho","kt"].forEach(k=>r.child(k).remove().catch(()=>{}))}}
  Object.assign(CAST,{ref:null,ma:"",conn:false,lech:0,tt:null,luc:0,thay:false,rieng:false,xin:{},xn:{}});CAST.tep.clear()}
 const tsMoi=()=>CAST.ts=Math.max(Date.now()+CAST.lech,CAST.ts+1);
-const goiBuoi=b=>({ten:b.ten,d:b.d||"",gio:b.gio||"",nguoi:b.nguoi||"",...(b.nd?.length?{nd:b.nd}:{}),ch:b.ch||"",muc:b.muc.map(m=>{const o={l:m.l,ph:+m.ph||0};["id","k","t","ng","g","bo"].forEach(k=>{if(m[k]!=null&&m[k]!=="")o[k]=m[k]});if(m.sl)o.sl=m.sl.map(x=>{if(typeof x=="string")return x;const{gc,...y}=x;return y});return o})});
+const goiBuoi=b=>({ten:b.ten,d:b.d||"",gio:b.gio||"",nguoi:b.nguoi||"",...(b.nd?.length?{nd:b.nd}:{}),ch:b.ch||"",muc:b.muc.map(m=>{const o={l:m.l,ph:+m.ph||0};["u","id","k","t","ng","g","bo"].forEach(k=>{if(m[k]!=null&&m[k]!=="")o[k]=m[k]});if(m.sl)o.sl=m.sl.map(x=>{if(typeof x=="string")return x;const{gc,...y}=x;return y});return o})});
 /* Gửi trạng thái đang chiếu. Buổi chỉ gửi lại khi có đổi. */
 function dayCast(het){if(!SH||!CAST.bc)return;const b=buoiById(SH.bid);if(!b)return;const S=deckBuoi(b),z=S[hien(S,SH.i)],j=JSON.stringify(goiBuoi(b)),
-  v={ts:tsMoi(),off:null,i:SH.i,den:!!SH.den,ng:!!SH.ng,cu:CAST.cu,vao:SH.vao,lech:CAST.lech,luc:Date.now(),bd:SH.bd||0,bu:SH.bu||0,xn:Object.keys(CAST.xn).length?{...CAST.xn}:null,vd:z?.k=="video"&&PV?{chay:!!PV.chay,t:PV.t||0,d:PV.d||0,n:CAST.vn}:null};
+  v={ts:tsMoi(),off:null,bid:b.id,i:SH.i,den:!!SH.den,ng:!!SH.ng,cu:CAST.cu,vao:SH.vao,lech:CAST.lech,luc:Date.now(),bd:SH.bd||0,bu:SH.bu||0,xn:Object.keys(CAST.xn).length?{...CAST.xn}:null,vd:z?.k=="video"&&PV?{chay:!!PV.chay,t:PV.t||0,d:PV.d||0,n:CAST.vn}:null};
  CAST.bc.postMessage({k:"dk",v:{...v,b:j}});
  if(CAST.ref&&CAST.conn){const u={...v};if(het||j!=CAST.gui){u.b=j;CAST.gui=j}CAST.ref.child("dk").update(u).then(()=>{if(CAST.loi){CAST.loi="";veCast()}}).catch(e=>{CAST.gui="";CAST.loi="Không gửi được: "+e.message;veCast()})}}
 const dayCham=()=>{if(!CAST.hen)CAST.hen=setTimeout(()=>{CAST.hen=0;dayCast()},150)};
@@ -2285,33 +2287,36 @@ function nhanXa(o,dau){let lam=false,moi=false;const co=soDT();for(const id of O
   if(Number.isInteger(l.i)&&l.i!==SH.i){SH.i=l.i;veShow()}if(typeof l.den=="boolean"&&l.den!==SH.den)A.den();
   if(l.vd&&PV){if(typeof l.vd.t=="number")tuaVD(l.vd.t);if(typeof l.vd.chay=="boolean")xaVD(l.vd.chay)}}
  if(soDT()>co&&CAST.rieng)localStorage.setItem("tv2_noi",JSON.stringify({ma:CAST.ma,luc:Date.now(),rieng:1}));
- if(moi&&$("#qrTo")){A.dongQR();hienThanh()}guiTep();if(lam)dayCast();veCast()}
+ if(moi){khoDoi();if($("#qrTo")){if(SH){A.dongQR();hienThanh()}else qrXong()}}guiTep();if(lam)dayCast();veCast()}
 /* Màn chiếu ở máy khác xin ảnh nào thì gửi ảnh đó (chỉ ảnh thuộc buổi đang dạy); nhận xong thì xóa khỏi mạng */
 async function guiTep(){const b=SH&&buoiById(SH.bid),ref=CAST.ref;if(!b||!ref||!CAST.conn)return;const can=[...new Set(Object.values(CAST.xin).flat())];
  for(const id of [...CAST.tep.keys()])if(!can.includes(id)&&CAST.tep.get(id)=="xong"){CAST.tep.delete(id);ref.child("tep/"+id).remove().catch(()=>{})}
  const duoc=new Set(b.muc.flatMap(m=>(m.sl||[]).flatMap(anhCua)));
  for(const id of can){if(!duoc.has(id)||CAST.tep.has(id))continue;CAST.tep.set(id,"dang");
   try{const u=await urlTep(id),d=u?await thuGui(u):"";if(CAST.ref!==ref)return;await ref.child("tep/"+id).set({d});CAST.tep.set(id,"xong")}catch(e){CAST.tep.delete(id)}}}
-async function thuGui(u){const i=new Image();i.src=u;await i.decode();const k=Math.min(1,1600/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement("canvas");c.width=Math.round(i.naturalWidth*k);c.height=Math.round(i.naturalHeight*k);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);return c.toDataURL("image/jpeg",.82)}
+async function thuGui(u,lon=1600){const i=new Image();i.src=u;await i.decode();const k=Math.min(1,lon/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement("canvas");c.width=Math.round(i.naturalWidth*k);c.height=Math.round(i.naturalHeight*k);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);return c.toDataURL("image/jpeg",.82)}
 
 function castTT(){if(KX.ma)return !KX.conn?["mat","Mất mạng, đang nối lại"]:!KX.day?["mat","Mất máy dạy"]:["ok","Đang điều khiển"];const ok=chieuOk();if(ok&&CAST.tt?.vloi&&PV)return["cam",CAST.tt.vloi];if(ok&&!CAST.tt?.ready&&PV)return["cam","Bấm vào màn chiếu một lần để có tiếng"];if(ok)return["ok","Đang chiếu"];
  if(CAST.loi)return["mat",CAST.loi];if(CAST.thay)return["mat","Mất màn chiếu"];if(CAST.rieng)return soDT()?["ok","Đã nối điện thoại"]:["",""];if(CAST.ma)return["cam",CAST.conn||navigator.onLine?`Đang chờ màn chiếu ${CAST.ma}`:"Chưa có mạng"];return["",""]}
-function veCast(){const[k,t]=castTT(),p=$("#rmCast"),h=k?`<button class="castbar ${k}" data-a="chieuSo"><i></i><span>${esc(t)}</span></button>`:"";if(p&&p.dataset.h!==h){p.innerHTML=h;p.dataset.h=h}
+const chuDT=()=>soDT()?`Đã nối ${soDT()} điện thoại`:"Nối điện thoại";
+function veCast(){if(KX.chung)veThanh();const nd=$("#nutDT span");if(nd)nd.textContent=chuDT();const[k,t]=castTT(),p=$("#rmCast"),h=k?`<button class="castbar ${k}" data-a="chieuSo"><i></i><span>${esc(t)}</span></button>`:"";if(p&&p.dataset.h!==h){p.innerHTML=h;p.dataset.h=h}
  const c=$("#cst");if(c){const x=`<span class="castbar ${k}"><i></i>${esc(t||"Chưa nối màn chiếu")}</span>`;if(c.dataset.h!==x){c.innerHTML=x;c.dataset.h=x}}const d=$("#qrDT");if(d)d.textContent=soDT()?`Đã nối ${soDT()} điện thoại`:CAST.loi||(CAST.conn?"Đang chờ điện thoại…":"Đang kết nối…")}
 A.chieuSo=()=>{if(KX.ma)return;hop("Màn chiếu và điện thoại",`<p id="cst"></p>
- <section class="noi"><h3>Máy này chiếu, điện thoại điều khiển</h3><p class="mute sm">Mã QR hiện to trên máy này. Lấy điện thoại quét là điều khiển được. Cần mạng.</p><button class="btn pri" data-a="hienQR">${ic("qr")} Hiện mã QR</button></section>
+ <section class="noi"><h3>Máy này chiếu, điện thoại điều khiển</h3><p class="mute sm">Mã QR hiện to trên máy này. Điện thoại quét xong thì soạn bài, thêm bài và chiếu được như máy này. Cần mạng.</p><div class="row"><button class="btn pri" data-a="hienQR">${ic("qr")} Hiện mã QR</button>${soDT()?`<span class="sp"></span><button class="btn" data-a="ngatDT">Ngắt ${soDT()} điện thoại</button>`:""}</div></section>
  <section class="noi"><h3>Màn hình cắm vào máy này</h3><p class="mute sm">Máy chiếu, tivi nối dây hoặc AirPlay. Không cần mạng.</p><button class="btn pri" data-a="moMan2">${ic("pres")} Mở màn hình 2</button></section>
- <section class="noi"><h3>Máy khác</h3><p class="mute sm">Trên máy đó mở Trainer, vào <b>Dạy › Máy này chiếu, điện thoại điều khiển › Buổi dạy nằm ở máy khác</b>, rồi nhập mã hiện ra vào đây. Cần mạng.</p><p class="sm">Địa chỉ mở Trainer: <b class="chon">${esc(gocMang().replace(/^https?:\/\//,""))}</b></p>
+ <section class="noi"><h3>Máy khác</h3><p class="mute sm">Trên máy đó mở Trainer, vào <b>Dạy › Dùng máy này làm màn chiếu cho máy khác</b>, rồi nhập mã hiện ra vào đây. Cần mạng.</p><p class="sm">Địa chỉ mở Trainer: <b class="chon">${esc(gocMang().replace(/^https?:\/\//,""))}</b></p>
  ${CAST.ma&&!CAST.rieng?`<div class="row"><span>Đang dùng mã <b>${esc(CAST.ma)}</b></span><span class="sp"></span><button class="btn" data-a="ngatMan">Ngắt</button></div>`:`<div class="row" style="flex-wrap:nowrap"><input id="maNhap" maxlength="12" placeholder="Mã phòng" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="Mã phòng"><button class="btn pri" data-a="noiMan">Nối</button></div>`}</section>`);
  veCast();$("#maNhap")?.addEventListener("keydown",e=>{if(e.key=="Enter")A.noiMan()})};
 /* Máy này chiếu, điện thoại điều khiển: mã QR phủ kín màn, điện thoại vào là tự nhường chỗ cho slide.
    Chưa vào phòng nào thì mở phòng riêng của máy này. Đang có màn hình 2 thì giữ nguyên màn dạy, chỉ hiện mã lên trên. */
-A.hienQR=async()=>{if(!SH||KX.ma)return;dongHop();A.dongQR();if(!chieuOk()&&SH.che!="xem")A.cheDo();
- const e=document.createElement("div");e.className="qrto";e.id="qrTo";e.innerHTML=`<div><h2>Quét mã để điều khiển bằng điện thoại</h2><div class="qr" id="qrB"></div><p class="mute">Mở camera điện thoại, đưa vào mã này rồi bấm vào đường dẫn hiện ra.</p><p><b id="qrDT"></b></p><button class="btn" data-a="dongQR">Bỏ qua, chiếu luôn</button></div>`;$("#show").appendChild(e);
- try{if(!CAST.ma)await noiPhong(maPhong(),true);if(!e.isConnected)return;await veQR($("#qrB",e),linkDK(CAST.ma),480)}
+A.hienQR=async()=>{if(KX.ma)return;dongHop();A.dongQR();if(SH&&!chieuOk()&&SH.che!="xem")A.cheDo();
+ const e=document.createElement("div");e.className="qrto";e.id="qrTo";e.innerHTML=`<div><h2>Quét mã để nối điện thoại</h2><div class="qr" id="qrB"></div><p class="mute">Mở camera điện thoại, đưa vào mã này rồi bấm vào đường dẫn hiện ra. Ai quét mã này cũng sửa và chiếu được bài của bạn.</p><p><b id="qrDT"></b></p><button class="btn" data-a="dongQR">${SH?"Bỏ qua, chiếu luôn":"Đóng"}</button></div>`;document.body.appendChild(e);
+ try{castMo();if(!CAST.ma)await noiPhong(maPhong(),true);if(!e.isConnected)return;await veQR($("#qrB",e),linkDK(CAST.ma)+(coKhoa()?"#k="+khoaMay():""),480)}
  catch(x){if(!CAST.ref)CAST.ma="";if(e.isConnected){$("#qrB",e).hidden=true;$("h2",e).textContent="Chưa tạo được mã QR";$(".mute",e).textContent=x.message||"Máy này chưa có mạng. Kiểm tra mạng rồi thử lại."}}
  veCast()};
 A.dongQR=()=>$("#qrTo")?.remove();
+function qrXong(){const e=$("#qrTo>div");if(e)e.innerHTML=`<h2>Đã nối điện thoại</h2><p class="mute">Hai máy dùng chung một bộ bài. Trên điện thoại, mở buổi dạy rồi bấm Dạy, slide sẽ hiện ở đây.</p><div class="row" style="justify-content:center;margin-top:22px"><button class="btn" data-a="dongQR">Làm tiếp trên máy này</button><button class="btn pri" data-a="toanMan">${ic("full")} Phủ kín màn hình</button></div>`}
+document.addEventListener("keydown",e=>{if(e.key=="Escape"&&!SH&&$("#qrTo"))A.dongQR()});
 A.chieuQR=v=>{dongHop();CAST.muonQR=true;moShow(v)};
 A.noiMan=async()=>{const p=sachMa($("#maNhap").value);if(!p){$("#maNhap").focus();return}const c=$("#cst");c.textContent="Đang nối…";
  try{await noiPhong(p);localStorage.setItem("tv2_noi",JSON.stringify({ma:p,luc:Date.now()}));A.chieuSo()}catch(e){CAST.ma="";CAST.loi=e.message;veCast();CAST.loi=""}};
@@ -2326,10 +2331,7 @@ document.addEventListener("scroll",e=>{const t=e.target;if(SH?.ng&&t.classList?.
 
 /* ---------- Màn chiếu ---------- */
 const MC={v:null,ts:0,b:"",S:null,ten:"",sl:null,vn:null,thu:0,ready:false,ph:null,ref:null,bc:null,nghe:new Set(),mang:false};
-A.lamManChieu=()=>{const ds=dsBuoi().filter(b=>!b.xong&&b.muc.length);
- hop("Máy này chiếu, điện thoại điều khiển",`${ds.length?`<p class="mute sm">Chọn buổi muốn chiếu. Mã QR sẽ hiện trên máy này để điện thoại quét.</p><div class="cqr">${ds.map(b=>`<button class="btn" data-a="chieuQR" data-v="${b.id}">${ic("qr")}<span>${esc(b.ten)}${b.d?`<small>${dmy(b.d)}</small>`:""}</span></button>`).join("")}</div>`:`<p>Máy này chưa có buổi dạy nào để chiếu. Hãy tạo buổi dạy và chọn bài trước.</p>`}
- <p class="sm" style="margin:16px 0 0"><button class="btn sm gh" data-a="manKhac">Buổi dạy nằm ở máy khác</button></p>`)};
-A.manKhac=()=>{location.href=linkMan("phong="+encodeURIComponent(maPhong()))};
+A.lamManChieu=()=>{location.href=linkMan("phong="+encodeURIComponent(maPhong()))};
 async function mayChieu(p,day){p=sachMa(p);if(!day&&!p)return;document.title="Màn chiếu · Trainer";
  document.body.innerHTML=`<div class="show xem im" id="show"><div class="rm-body"><section class="rm-sl"><div id="rmCur" class="stage"></div></section></div></div>
  <div class="show" id="mcCho"><div class="wait"><div>${day?`<p>Màn hình 2</p>`:`<p>Mã phòng</p><div class="code">${esc(p)}</div><p class="mute">Trên máy dạy: Bắt đầu dạy › nút màn chiếu › nhập mã này.</p><div class="qr" id="mcQ" hidden></div><p class="mute" id="mcQt" hidden>Hoặc quét bằng điện thoại để điều khiển.</p>`}<p id="mcs">${day?"Chờ máy dạy…":"Đang kết nối…"}</p>${day?"":`<p><a href="${esc(linkMan("").slice(0,-1))}#/day">Thoát màn chiếu</a></p>`}</div></div></div>
@@ -2376,15 +2378,17 @@ function mcBao(){if(KX.ma)return xaBao();const v={ts:Date.now()+CAST.lech,ready:
 const KX={ma:"",b:null,j:"",ref:null,db:null,conn:false,day:false,id:"",n:0,luc:0,cu:"",nhan:false,lenh:null,tua:0,vd:null};
 const CHO_DAY="Đã nối. Máy tính chưa mở buổi dạy nào, hãy bấm Bắt đầu dạy trên máy đó.";
 const xaCho=t=>{const e=$("#mcs");if(e)e.textContent=t};
-async function mayXa(ma){ma=sachMa(ma);if(!ma)return;document.title="Điều khiển · Trainer";document.body.classList.add("xa");KX.ma=ma;KX.id=uid();const ds=dsBuoi().filter(b=>!b.xong&&b.muc.length);
- document.body.innerHTML=`<div class="show" id="mcCho"><div class="wait"><div><p>Điều khiển bằng điện thoại</p><div class="code">${esc(ma)}</div><p id="mcs">Đang kết nối…</p>${ds.length?`<p><button class="btn" data-a="xaDay">Dạy bằng buổi có sẵn trên máy này</button></p>`:""}<p><a href="${esc(goc())}">Thoát</a></p></div></div></div>`;
+async function mayXa(ma){ma=sachMa(ma);if(!ma)return;let kx=null;try{kx=JSON.parse(localStorage.getItem("tv2_kx")||"null")}catch(e){}const khoa=(/^#k=([\w-]{20,64})$/.exec(location.hash)||[])[1]||(kx?.ma===ma?kx.k:"");
+ if(khoa&&coKhoa()){KX.chung=true;localStorage.setItem("tv2_kx",JSON.stringify({ma,k:khoa}));await napKhoa(khoa)}
+ document.title="Điều khiển · Trainer";document.body.classList.add("xa");KX.ma=ma;KX.id=uid();const ds=dsBuoi().filter(b=>!b.xong&&b.muc.length);
+ const phu=`<div class="show" id="mcCho"><div class="wait"><div><p>Điều khiển bằng điện thoại</p><div class="code">${esc(ma)}</div><p id="mcs">Đang kết nối…</p>${ds.length&&!KX.chung?`<p><button class="btn" data-a="xaDay">Dạy bằng buổi có sẵn trên máy này</button></p>`:""}<p><a href="${esc(goc())}">Thoát</a></p></div></div></div>`;if(KX.chung){moApp(phu);$(".cot").insertAdjacentHTML("beforeend",`<div id="thNoi"></div>`)}else document.body.innerHTML=phu;
  try{KX.db=await fbDb();MC.mang=true;KX.db.ref(".info/serverTimeOffset").on("value",x=>{CAST.lech=+x.val()||0});
-  KX.db.ref(".info/connected").on("value",x=>{KX.conn=!!x.val();if(KX.conn&&KX.ref){KX.ref.child("dx/"+KX.id).onDisconnect().remove();xaBao()}if(!KX.b)xaCho(KX.conn?CHO_DAY:"Đang kết nối…");veCast()});xaVao(ma)}
+  KX.db.ref(".info/connected").on("value",x=>{KX.conn=!!x.val();if(KX.conn&&KX.ref){KX.ref.child("dx/"+KX.id).onDisconnect().remove();xaBao()}if(!KX.b)xaCho(KX.conn?KX.chung?"Đang lấy bài từ máy tính…":CHO_DAY:"Đang kết nối…");veCast()});xaVao(ma)}
  catch(e){xaCho(e.message)}}
-function xaVao(ma){if(KX.ref){["dk","day"].forEach(k=>KX.ref.child(k).off());KX.ref.child("dx/"+KX.id).remove().catch(()=>{})}
- KX.ma=ma;MC.ref=KX.ref=KX.db.ref(duongPhong(ma));MC.nghe.clear();MC.ts=0;KX.day=false;history.replaceState(null,"","?dk="+encodeURIComponent(ma));const c=$("#mcCho .code");if(c)c.textContent=ma;
+function xaVao(ma){if(KX.ref){["dk","day","kho","kt/"+KX.id].forEach(k=>KX.ref.child(k).off());KX.ref.child("dx/"+KX.id).remove().catch(()=>{})}
+ KX.ma=ma;MC.ref=KX.ref=KX.db.ref(duongPhong(ma));MC.nghe.clear();MC.ts=0;KX.day=false;if(KX.chung)try{localStorage.setItem("tv2_kx",JSON.stringify({...JSON.parse(localStorage.getItem("tv2_kx")),ma}))}catch(e){}history.replaceState(null,"","?dk="+encodeURIComponent(ma)+(KX.chung?location.hash.startsWith("#/")?location.hash:"#/day":""));const c=$("#mcCho .code");if(c)c.textContent=ma;
  KX.ref.child("dx/"+KX.id).onDisconnect().remove();xaBao();
- KX.ref.child("day").on("value",s=>{KX.day=!!s.val();veCast()});
+ KX.ref.child("day").on("value",s=>{KX.day=!!s.val();if(KX.chung&&!KX.dau&&!KX.day)xaCho("Máy tính chưa mở Trainer. Mở Trainer trên máy tính, màn này sẽ tự vào.");veCast()});if(KX.chung)xaNghe();
  KX.ref.child("dk").on("value",s=>xaNhan(s.val()),e=>xaCho("Không vào được phòng: "+(e?.message||"lỗi quyền")))}
 A.xaDay=()=>{localStorage.setItem("tv2_noi",JSON.stringify({ma:KX.ma,luc:Date.now()}));location.href=goc()+"#/day"};
 /* Chỉ ghi số lệnh, slide, che màn, video và ảnh còn thiếu */
@@ -2394,16 +2398,144 @@ function xaGui(){const c=SH.i+"|"+!!SH.den;if(KX.nhan||c===KX.cu){KX.cu=c;return
 /* Vừa bấm Phát/Dừng mà máy dạy chưa kịp đổi thì giữ nút như vừa bấm, tối đa 2,5 giây */
 function xaPhat(v){if(KX.vd){if(!!v.vd.chay!==KX.vd.q)return;clearTimeout(KX.vd.h);KX.vd=null}PV.chay=!!v.vd.chay;PV.t=(+v.vd.t||0)+(PV.chay?Math.max(0,(Date.now()-gioMC(v.luc))/1000):0);PV.d=+v.vd.d||PV.d;PV.moc=Date.now()-PV.t*1000;veVD()}
 function xaNhan(v){if(!v||!(v.ts>=MC.ts))return;MC.ts=v.ts;MC.v=v;if(v.chuyen){const m=sachMa(v.chuyen);if(m&&m!==KX.ma)return xaVao(m)}
- const cho=$("#mcCho");if(v.off||!v.b||Date.now()+CAST.lech-v.ts>12*36e5){dongShow();KX.b=null;KX.j="";MC.S=null;cho.hidden=false;xaCho(v.off?"Máy dạy chưa bắt đầu dạy. Màn này tự mở khi bấm Bắt đầu dạy.":CHO_DAY);return}
+ const cho=$("#mcCho");if(v.off||!v.b||Date.now()+CAST.lech-v.ts>12*36e5){dongShow();KX.b=null;KX.j="";MC.S=null;KX.an=false;if(KX.chung)return veThanh();cho.hidden=false;xaCho(v.off?"Máy dạy chưa bắt đầu dạy. Màn này tự mở khi bấm Bắt đầu dạy.":CHO_DAY);return}
+ if(KX.chung&&v.bid!==KX.bid){KX.bid=v.bid;try{KX.ten=String(JSON.parse(v.b).ten||"")}catch(e){}}if(KX.an)return veThanh();
  if(+(v.xn?.[KX.id]||0)<KX.n&&Date.now()-KX.luc<4000&&KX.j===v.b)return;
  KX.nhan=true;try{
-  if(KX.j!==v.b){let b;try{b=JSON.parse(v.b)}catch(e){return}b.muc=(b.muc||[]).filter(m=>m&&(m.l=="muc"?dayDuoc(secById(m.id)?.c):m.k!=null?dayDuoc(m.k):true));Object.assign(b,{id:"xa",xong:true,ten:String(b.ten||"")});KX.j=v.b;KX.b=b;MC.S=deckBuoi(b);const che=SH?.che||"day";batShow(b,Math.max(0,+v.i||0),che);cho.hidden=true}
+  if(KX.j!==v.b){let b;try{b=JSON.parse(v.b)}catch(e){return}b.muc=(b.muc||[]).filter(m=>m&&(m.l=="muc"?dayDuoc(secById(m.id)?.c):m.k!=null?dayDuoc(m.k):true));Object.assign(b,{id:"xa",xong:true,ten:String(b.ten||"")});KX.ten=b.ten;if(KX.chung){xaGhep(b,v.bid);const t=$(".toast");if(t)t.hidden=true}KX.j=v.b;KX.b=b;MC.S=deckBuoi(b);const che=SH?.che||"day";batShow(b,Math.max(0,+v.i||0),che);cho.hidden=true}
   if(!SH)return;const i=Math.max(0,+v.i||0);if(SH.i!==i){if(KX.vd){clearTimeout(KX.vd.h);KX.vd=null}SH.i=i;SH.den=false;veShow()}
   if(SH.den!==!!v.den){SH.den=!!v.den;veShow()}
   SH.bd=v.bd?gioMC(v.bd):0;SH.bu=+v.bu||0;if(v.vao)SH.vao=gioMC(v.vao);MC.sl=SH.sl;
   if(PV&&v.vd)xaPhat(v);
   capGio();mcXin();if(mcThieu().length)xaBao()}finally{KX.nhan=false}}
 setInterval(()=>{if(KX.b&&PV?.chay&&!PV.keo&&PV.moc){PV.t=Math.min(PV.d||1e9,(Date.now()-PV.moc)/1000);veVD()}},500);
+
+/* ========== 5b. ĐIỆN THOẠI VÀ MÁY TÍNH DÙNG CHUNG ==========
+   Máy tính giữ bản chính. Điện thoại quét mã QR thì mở đủ app trên chính dữ liệu đó (không đụng dữ liệu riêng của điện thoại).
+   Nhánh con của phòng: kho (máy tính ghi: m = danh sách buổi + số lệnh đã làm của từng điện thoại, b/<buổi>), sua/<máy_số> (điện thoại gửi: sửa, xóa, chiếu, dừng, xin ảnh), kt/may và kt/<máy> (ảnh, xóa ngay khi bên kia nhận).
+   Hai máy cùng sửa một buổi: điện thoại gửi kèm bản gốc trước khi sửa, máy tính gộp ba bên (gop3) nên không ai đè mất phần của ai.
+   Mọi thứ ở ba nhánh này được mã hóa AES-GCM; khóa nằm sau dấu # của mã QR, không bao giờ lên mạng. */
+const KHO={k:null,chu:false,gui:new Map(),ids:"",hen:0,hang:Promise.resolve(),anh:Promise.resolve(),da:{},xong:new Set()};
+const coKhoa=()=>!!globalThis.crypto?.subtle;
+const raB64=u=>{let s="";for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)},tuB64=s=>Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));
+function khoaMay(){let s=localStorage.getItem("tv2_khoa");if(!s){s=raB64(crypto.getRandomValues(new Uint8Array(18))).replace(/\+/g,"-").replace(/\//g,"_");localStorage.setItem("tv2_khoa",s)}return s}
+async function napKhoa(s){KHO.k=await crypto.subtle.importKey("raw",await crypto.subtle.digest("SHA-256",tuB64(s)),"AES-GCM",false,["encrypt","decrypt"])}
+const loaiB=l=>new TextEncoder().encode(l);
+async function khoaB(l,u){const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv,additionalData:loaiB(l)},KHO.k,u)),o=new Uint8Array(12+c.length);o.set(iv);o.set(c,12);return raB64(o)}
+async function moB(l,s){try{const u=tuB64(s);return new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:u.subarray(0,12),additionalData:loaiB(l)},KHO.k,u.subarray(12)))}catch(e){return null}}
+const khoaO2=(l,o)=>khoaB(l,loaiB(JSON.stringify(o))),moO=async(l,s)=>{const u=typeof s=="string"?await moB(l,s):null;try{return u&&JSON.parse(new TextDecoder().decode(u))}catch(e){return null}};
+const tenNhanh=k=>k.replace(/[^\w-]/g,"_");
+
+/* ---------- Gộp ba bên: g = bản gốc, a = điện thoại, b = máy tính. Cùng sửa một ô thì lấy bản điện thoại (sửa sau) ---------- */
+const laO=x=>!!x&&typeof x=="object"&&!Array.isArray(x);
+const chuan=x=>Array.isArray(x)?"["+x.map(chuan).join()+"]":laO(x)?"{"+Object.keys(x).filter(k=>x[k]!==undefined).sort().map(k=>JSON.stringify(k)+":"+chuan(x[k])).join()+"}":JSON.stringify(x)??"";
+const khoaX=x=>!x||typeof x!="object"?"s"+x:x.u||(x.giay!=null?chuan(x):x.id||x.mid||chuan(x));
+const theoKhoa=a=>{const m=new Map();a.forEach(x=>{const k=khoaX(x);let q=k,n=1;while(m.has(q))q=k+"#"+ ++n;m.set(q,x)});return m};
+function gop3(g,a,b){const A_=chuan(a),B_=chuan(b),G_=chuan(g);if(A_===B_||G_===A_)return b;if(G_===B_)return a;
+ if(Array.isArray(a)&&Array.isArray(b)){const G=theoKhoa(Array.isArray(g)?g:[]),X=theoKhoa(a),Y=theoKhoa(b),con=k=>X.has(k)?Y.has(k)||!G.has(k):Y.has(k)&&!G.has(k);
+  const doi=[...G.keys()].filter(k=>X.has(k)).join("\n")!==[...X.keys()].filter(k=>G.has(k)).join("\n"),[C,K]=doi?[X,Y]:[Y,X],ra=[...C.keys()].filter(con),kk=[...K.keys()];
+  kk.forEach((k,i)=>{if(ra.includes(k)||!con(k))return;let j=i-1;while(j>=0&&!ra.includes(kk[j]))j--;ra.splice(j<0?0:ra.indexOf(kk[j])+1,0,k)});
+  return ra.map(k=>X.has(k)&&Y.has(k)?gop3(G.get(k),X.get(k),Y.get(k)):X.has(k)?X.get(k):Y.get(k))}
+ if(laO(a)&&laO(b)){const o={};for(const k of new Set([...Object.keys(b),...Object.keys(a)])){const r=gop3(laO(g)?g[k]:undefined,a[k],b[k]);if(r!==undefined)o[k]=r}return o}
+ return a}
+/* Đưa bản mới vào mà giữ nguyên các phần tử cũ còn dùng, để chỗ đang chọn, đang gõ trên màn không bị mất */
+function dapVao(cu,moi){if(Array.isArray(cu)&&Array.isArray(moi)){const C=theoKhoa(cu);return [...theoKhoa(moi)].map(([k,x])=>C.has(k)?dapVao(C.get(k),x):x)}
+ if(laO(cu)&&laO(moi)){for(const k of Object.keys(cu))if(!(k in moi))delete cu[k];for(const k in moi)cu[k]=dapVao(cu[k],moi[k]);return cu}return moi}
+const CHUNG=["xong","note","cong","tap","lcfg"],phanChung=()=>Object.fromEntries(CHUNG.map(k=>[k,D[k]]));
+/* Mỗi phần trong buổi có một mã riêng (u) để hai máy nhận ra cùng một phần */
+const ganMa=b=>{const s=new Set();b.muc.forEach(m=>{if(!m.u||s.has(m.u))m.u=uid();s.add(m.u)})};
+const khoDocs=()=>{const m=new Map();B().forEach(b=>{ganMa(b);m.set(b.id,JSON.stringify(b))});m.set("_d",JSON.stringify(phanChung()));return m};
+/* Đổi dữ liệu từ máy kia rồi vẽ lại: giữ phần đang mở, slide đang chiếu */
+function doiBuoi(f,het){const b=buoiTrang(),[i,k]=String(ui.mp||"").split("|"),mo=b&&i==b.id?b.muc[+k]:null;let T=null;const c=SH&&SH.bid!="xa"&&buoiById(SH.bid);
+ if(c){const S=deckBuoi(c),it=S[SH.i]?.it;T={j:JSON.stringify([c.ten,c.muc]),it,m:c.muc[it],off:SH.i-S.findIndex(x=>x.it==it),h:veBuoc(S,SH.i,c.ten)}}
+ f();if(mo){const j=buoiTrang()?.muc.indexOf(mo)??-1;ui.mp=j<0?"":`${i}|${j}`}if(T)chieuLai(T);veChung(het)}
+function veChung(het){if(!$("#page")||!het&&!["","day"].includes(route()[0]||""))return;if(window.Sortable?.active)return void setTimeout(veChung,400,het);veSau()}
+function chieuLai(T){const b=buoiById(SH.bid);if(!b||!b.muc.length)return dongShow();if(JSON.stringify([b.ten,b.muc])===T.j)return;
+ const S=deckBuoi(b),j=b.muc.indexOf(T.m),n=S.filter(x=>x.it==j).length,el=$("#show"),t=document.createElement("div");
+ SH.i=T.it==-2?S.length-1:j<0?Math.min(SH.i,S.length-1):S.findIndex(x=>x.it==j)+Math.min(T.off,n-1);
+ t.innerHTML=khungDay(b);[".rm-tl",".rm-tt","#rmChon"].forEach(q=>$(q,el).replaceWith($(q,t)));
+ if(j>=0)SH.it=j;SH.pk=null;SH.sl=veBuoc(S,SH.i,b.ten)===T.h?hien(S,SH.i):null;veShow()}
+
+/* ---------- Máy tính ---------- */
+/* Mở app ở nhiều thẻ: chỉ một thẻ nói chuyện với điện thoại */
+function giuChu(cuop){if(KHO.chu)return Promise.resolve(true);if(!navigator.locks){KHO.chu=true;return Promise.resolve(true)}
+ return new Promise(ok=>{const loi=()=>{if(KHO.chu){KHO.chu=false;nhaPhong()}else{KHO.chu=true;ok(true)}};try{navigator.locks.request("tr_kho",cuop?{steal:true}:{ifAvailable:true},l=>{if(!l){ok(false);return}KHO.chu=true;ok(true);return new Promise(()=>{})}).catch(loi)}catch(e){loi()}})}
+const goNghe=r=>["tt","dx","day","sua","kt/may"].forEach(k=>r.child(k).off());
+function nhaPhong(){const r=CAST.ref;if(!r)return;goNghe(r);CAST.db.ref(".info/connected").off();CAST.db.ref(".info/serverTimeOffset").off();Object.assign(CAST,{ref:null,ma:"",conn:false,tt:null,luc:0,rieng:false,xin:{},xn:{}});veCast()}
+/* Mở lại app trong ngày thì tự vào lại phòng, điện thoại khỏi quét lại */
+async function tuNoi(){let g=null;try{g=JSON.parse(localStorage.getItem("tv2_noi")||"null")}catch(e){}if(g?.rieng&&Date.now()-g.luc<864e5&&coKhoa()&&await giuChu())castMo()}
+async function khoMo(ref){if(!coKhoa())return;await napKhoa(khoaMay());await giuChu(true);if(CAST.ref!==ref)return;KHO.gui.clear();KHO.ids="";try{KHO.da=JSON.parse(localStorage.getItem("tv2_da")||"{}")}catch(e){KHO.da={}}
+ /* Mạng chập chờn: máy chủ có thể dọn phòng muộn, sau khi máy này đã vào lại. Thấy vậy thì ghi lại từ đầu */
+ ref.child("day").on("value",s=>{if(s.val()==null&&CAST.ref===ref&&CAST.conn){ref.child("day").set(true).catch(()=>{});khoLai()}});
+ const xep=(nhanh,lam)=>ref.child(nhanh).on("value",s=>{const o=s.val()||{};for(const k of Object.keys(o).sort()){if(KHO.xong.has(k))continue;KHO.xong.add(k);KHO.hang=KHO.hang.then(()=>lam(ref,k,o[k])).catch(()=>{})}},()=>{});
+ xep("kt/may",khoNhanAnh);xep("sua",khoLam);khoDoi()}
+const khoLai=()=>{KHO.gui.clear();KHO.ids="";khoDoi()};
+function khoDoi(){if(KX.chung)return xaDoi();if(!CAST.ref||!KHO.k||!KHO.chu||!CAST.rieng&&!soDT())return;clearTimeout(KHO.hen);KHO.hen=setTimeout(()=>{KHO.hang=KHO.hang.then(khoGui).catch(()=>{})},150)}
+async function khoGui(){const ref=CAST.ref;if(!ref||!CAST.conn||!KHO.chu)return;const M=khoDocs(),u={},ids=JSON.stringify({ids:[...M.keys()],xn:KHO.da});
+ for(const[k,j]of M)if(KHO.gui.get(k)!==j){u["b/"+tenNhanh(k)]=await khoaO2("kho",{k,j});KHO.gui.set(k,j)}
+ for(const k of [...KHO.gui.keys()])if(!M.has(k)){u["b/"+tenNhanh(k)]=null;KHO.gui.delete(k)}
+ if(ids!==KHO.ids){u.m=await khoaO2("kho",{m:ids});KHO.ids=ids}
+ if(CAST.ref!==ref||!Object.keys(u).length)return;
+ ref.child("kho").update(u).catch(e=>{KHO.gui.clear();KHO.ids="";CAST.loi="Không gửi được dữ liệu sang điện thoại: "+(e?.message||"lỗi quyền");veCast()})}
+/* Làm theo điện thoại. Mỗi lệnh có số thứ tự, lệnh cũ gửi lại thì bỏ qua */
+async function khoLam(ref,ten,s){const o=await moO("sua",s);if(!KHO.chu||CAST.ref!==ref)return;ref.child("sua/"+ten).remove().catch(()=>{});if(!o||typeof o.p!="string"||!(o.n>(KHO.da[o.p]||0)))return;
+ delete KHO.da[o.p];KHO.da[o.p]=o.n;Object.keys(KHO.da).slice(0,-20).forEach(k=>delete KHO.da[k]);localStorage.setItem("tv2_da",JSON.stringify(KHO.da));
+ try{if(o.k=="dat")gopVao(o.id,o.v,o.g);else if(o.k=="xoa"){const b=buoiById(o.id);if(b){boTep([...b.muc.flatMap(tepCua),...(b.nhac||[]).map(x=>x.mid)]);doiBuoi(()=>{D.buoi=B().filter(x=>x!==b)});save()}}
+  else if(o.k=="chay")xaMo(o.v);else if(o.k=="dung")dongShow();else if(o.k=="xin")guiAnh(ref,o.p,o.ids||[])}finally{khoDoi()}}
+function gopVao(id,v,g){if(id=="_d"){const r=gop3(g,v,JSON.parse(JSON.stringify(phanChung())));doiBuoi(()=>CHUNG.forEach(k=>{if(r[k]!==undefined)D[k]=dapVao(D[k],r[k])}),true);return save()}
+ if(!laO(v)||v.id!==id||typeof v.ten!="string"||!Array.isArray(v.muc)||!v.muc.every(laO))return;const b=buoiById(id);
+ if(!b){if(g)return;/* máy tính đã xóa buổi này */doiBuoi(()=>{D.buoi=[...B(),v]});return save()}
+ const tep=()=>[...b.muc.flatMap(tepCua),...(b.nhac||[]).map(x=>x.mid)],cu=tep(),may=JSON.parse(JSON.stringify(b)),caHai=chuan(may)!==chuan(g);
+ doiBuoi(()=>{dapVao(b,gop3(g,v,may));D.buoi=B().slice();if(caHai&&b.ngh===1)xepNghi(b)});const con=new Set(tep());boTep(cu.filter(x=>!con.has(x)));save()}
+/* Điện thoại bấm Dạy: máy tính chiếu luôn. Đang có màn chiếu riêng thì máy tính giữ màn điều khiển */
+function xaMo(v){const[bid,x]=String(v).split(":"),b=buoiById(bid);if(!b||!b.muc.length)return;const S=deckBuoi(b),i=x?.[0]=="p"?Math.max(0,S.findIndex(s=>s.it==+x.slice(1))):+x||0;dongHop();A.dongQR();CAST.muonQR=false;batShow(b,i,chieuOk()?"day":"xem");
+ if(!document.fullscreenElement&&innerWidth>820&&SH.che=="xem")toast("Nhấn phím F để phủ kín màn hình")}
+function guiAnh(ref,p,ids){if(!/^\w+$/.test(p))return;KHO.anh=KHO.anh.then(async()=>{for(const id of ids){if(CAST.ref!==ref||!/^[\w-]+$/.test(id))continue;let u=new Uint8Array(0);try{const x=await urlTep(id);if(x)u=tuB64((await thuGui(x,1000)).split(",")[1])}catch(e){}await ref.child(`kt/${p}/${id}`).set(await khoaB("kt",u)).catch(()=>{})}}).catch(()=>{})}
+const ganTep=(id,url)=>{TEP.url.set(id,url);if(url)$$(`img[data-mid="${id}"]`).forEach(x=>{x.src=url;x.parentNode?.classList.remove("mat")})};
+async function khoNhanAnh(ref,id,s){const u=/^[\w-]+$/.test(id)&&typeof s=="string"?await moB("kt",s):null;if(!KHO.chu||CAST.ref!==ref)return;
+ if(u?.length){const b=new Blob([u],{type:"image/jpeg"});try{await khoTep("readwrite",k=>k.put({id,b,ten:"Từ điện thoại",luc:Date.now()}))}catch(e){toast("Bộ nhớ trình duyệt đã đầy, không lưu được ảnh từ điện thoại.")}ganTep(id,URL.createObjectURL(b))}
+ ref.child("kt/may/"+id).remove().catch(()=>{})}
+/* Ngắt mọi điện thoại: đổi mã phòng và khóa, mã QR cũ hết dùng được */
+A.ngatDT=()=>{const r=CAST.ref;if(r)r.child("sua").remove().catch(()=>{});["tv2_noi","tv2_phong","tv2_khoa"].forEach(k=>localStorage.removeItem(k));ngatPhong();KHO.k=null;A.chieuSo();toast("Đã ngắt. Mã QR cũ không dùng được nữa.")};
+/* Thẻ khác của cùng trình duyệt vừa lưu: lấy theo, để không lưu đè bản cũ */
+addEventListener("storage",e=>{if(e.key!=KEY||!e.newValue||KX.ma||!$("#page"))return;const o=load();doiBuoi(()=>{for(const k in o)D[k]=dapVao(D[k],o[k])},true);khoDoi()});
+
+/* ---------- Điện thoại ---------- */
+Object.assign(KX,{chung:false,dau:false,an:false,goc:new Map(),tai:new Map(),gn:0,gl:0,sn:0,snap:null,hen:0,xinDs:[],xh:0,cho:new Map(),nhanA:new Set(),hang:Promise.resolve()});
+function xaGoi(o){if(!KX.ref)return Promise.resolve();const n=++KX.sn,ref=KX.ref;return KX.hang=KX.hang.then(async()=>{const s=await khoaO2("sua",{...o,p:KX.id,n});ref.child(`sua/${KX.id}_${String(n).padStart(6,"0")}`).set(s).catch(e=>toast("Chưa gửi được sang máy tính: "+(e?.message||"lỗi mạng")))}).catch(()=>{})}
+function xaDoi(){if(KX.dau){clearTimeout(KX.hen);KX.hen=setTimeout(xaGuiSua,150)}}
+/* Gửi những buổi vừa đổi, kèm bản trước khi đổi */
+function xaGuiSua(){clearTimeout(KX.hen);if(!KX.dau)return;const M=khoDocs(),gui=o=>{xaGoi(o);KX.gn=KX.sn;KX.gl=Date.now()};
+ for(const[k,j]of M)if(KX.goc.get(k)!==j){const g=KX.goc.get(k);gui({k:"dat",id:k,v:JSON.parse(j),g:g?JSON.parse(g):null});KX.goc.set(k,j)}
+ for(const k of [...KX.goc.keys()])if(!M.has(k)){gui({k:"xoa",id:k});KX.goc.delete(k)}}
+async function xaDoc(){const v=KX.snap;if(!v||typeof v.m!="string")return;const m=JSON.parse((await moO("kho",v.m))?.m||"null");if(!m){if(!KX.dau)xaCho("Mã này không còn dùng được. Hãy quét lại mã QR đang hiện trên máy tính.");return}
+ const M=new Map();for(const k of m.ids){const s=v.b?.[tenNhanh(k)];let c=KX.tai.get(k);if(s&&c?.s!==s){const o=await moO("kho",s);if(o?.k===k)KX.tai.set(k,c={s,j:o.j})}if(c)M.set(k,c.j)}
+ if(KX.snap!==v)return;xaGuiSua();
+ /* Còn sửa đổi máy tính chưa làm xong: chờ bản có kèm sửa đổi đó, để màn không nhảy về bản cũ */
+ if((m.xn[KX.id]||0)<KX.gn&&Date.now()-KX.gl<15000){clearTimeout(KX.xh2);KX.xh2=setTimeout(xaDocLai,15100);return}
+ const dau=!KX.dau,ds=m.ids.filter(k=>k!="_d"&&M.has(k)).map(k=>JSON.parse(M.get(k))),c=M.has("_d")?JSON.parse(M.get("_d")):{};
+ if(dau){D=Object.assign(def(),{buoi:[],buoiV:2});KX.dau=true}
+ const dc=!dau&&CHUNG.some(k=>c[k]!==undefined&&chuan(c[k])!==chuan(D[k]));
+ doiBuoi(()=>{D.buoi=dapVao(D.buoi,ds);CHUNG.forEach(k=>{if(c[k]!==undefined)D[k]=dapVao(D[k],c[k])})},dc);KX.goc=khoDocs();clearTimeout(KX.hen);
+ if(dau){lastHash=null;onHash()}veThanh()}
+const xaDocLai=()=>{KX.hang2=(KX.hang2||Promise.resolve()).then(xaDoc).catch(()=>{})};
+function xaNghe(){clearTimeout(KX.cham);KX.cham=setTimeout(()=>{if(!KX.dau&&KX.day)xaCho("Máy tính chưa gửi bài sang. Hãy tải lại trang Trainer trên máy tính, rồi bấm Nối điện thoại và quét lại mã.")},12000);KX.ref.child("kho").on("value",s=>{KX.snap=s.val();xaDocLai()},e=>xaCho("Không đọc được bài từ máy tính: "+(e?.message||"lỗi quyền")));
+ KX.ref.child("kt/"+KX.id).onDisconnect().remove();
+ KX.ref.child("kt/"+KX.id).on("value",s=>{const o=s.val()||{};for(const id in o){if(KX.nhanA.has(id))continue;KX.nhanA.add(id);moB("kt",o[id]).then(u=>{const url=u?.length?URL.createObjectURL(new Blob([u],{type:"image/jpeg"})):"";if(url)ganTep(id,url);KX.cho.get(id)?.ok(url);KX.ref.child(`kt/${KX.id}/${id}`).remove().catch(()=>{});if(!url)setTimeout(()=>{KX.nhanA.delete(id);KX.cho.delete(id)},5000)})}},()=>{})}
+/* Ảnh nằm ở máy tính: xin về khi cần hiện */
+function xinAnh(id){if(!KX.ref||!/^[\w-]+$/.test(id))return Promise.resolve("");if(!KX.cho.has(id)){let ok;const p=new Promise(r=>ok=r);KX.cho.set(id,{p,ok});KX.xinDs.push(id);clearTimeout(KX.xh);KX.xh=setTimeout(()=>xaGoi({k:"xin",ids:KX.xinDs.splice(0)}),120);setTimeout(()=>{if(!TEP.url.get(id)){ok("");KX.cho.delete(id)}},45000)}return KX.cho.get(id).p}
+/* Ảnh, trang PDF, PowerPoint thêm từ điện thoại: cất ở máy tính */
+async function guiMay(b){const id=uid(),url=URL.createObjectURL(b),u=tuB64((await thuGui(url,1920)).split(",")[1]);let h;
+ try{await Promise.race([KX.ref.child("kt/may/"+id).set(await khoaB("kt",u)),new Promise((_,no)=>h=setTimeout(no,45000))])}catch(e){throw new Error("Chưa gửi được sang máy tính. Kiểm tra mạng rồi thử lại.")}finally{clearTimeout(h)}TEP.url.set(id,url);return id}
+function veThanh(){const e=$("#thNoi");if(!e)return;const dang=MC.v&&!MC.v.off&&MC.v.b,tt=!KX.conn?["mat","Mất mạng, đang nối lại"]:!KX.day?["mat","Máy tính chưa mở Trainer"]:dang?["ok",`Đang chiếu: ${KX.ten||""}`]:["ok","Dùng chung với máy tính"],
+  h=`<span class="castbar ${tt[0]}"><i></i><span>${esc(tt[1])}</span></span>${dang?`<button class="btn sm pri" data-a="xaLai">Điều khiển</button><button class="btn sm" data-a="xaDung">Dừng</button>`:`<button class="btn sm gh" data-a="xaThoat">Thoát</button>`}`;
+ if(e.dataset.h!==h){e.dataset.h=h;e.innerHTML=h}const c=$("#mcCho");if(c)c.hidden=KX.dau||!!SH}
+function xaChieu(v){if(!KX.day){toast("Máy tính chưa mở Trainer, chưa chiếu được.");return}const dang=MC.v&&!MC.v.off&&MC.v.b;if(dang&&MC.v.bid===v)return A.xaLai();xaGuiSua();KX.an=false;xaGoi({k:"chay",v});toast("Đang mở trên máy tính…")}
+A.xaLai=()=>{KX.an=false;KX.j="";if(MC.v)xaNhan(MC.v)};
+A.xaDung=()=>xaGoi({k:"dung"});
+A.xaThoat=()=>{xaGuiSua();localStorage.removeItem("tv2_kx");KX.hang.then(()=>{KX.ref?.child("dx/"+KX.id).remove().catch(()=>{});setTimeout(()=>location.href=goc(),150)})};
+/* Ghi chú riêng của người dạy không có trong bản chiếu; điện thoại dùng chung thì lấy từ buổi đã có */
+function xaGhep(b,bid){const o=KX.dau&&D.buoi.find(x=>x.id===bid);if(!o)return;const P=new Map(o.muc.map(m=>[m.u,m]));b.muc.forEach(m=>{const x=P.get(m.u);if(!x)return;if(x.gc)m.gc=x.gc;(m.sl||[]).forEach(y=>{const z=y.id&&(x.sl||[]).find(q=>q.id===y.id);if(z?.gc)y.gc=z.gc})})}
 
 /* ========== 6. TRỢ LÝ AI (Gemini) VÀ CÀI ĐẶT ==========
    Khóa AI chỉ nằm trong localStorage "tv2_ai" của trình duyệt này, không vào file sao lưu.
@@ -2441,10 +2573,10 @@ A.caiDat=()=>{const a=aiCfg(),f=(()=>{try{return JSON.parse(localStorage.getItem
  ${mac&&!f.apiKey?"":`<fieldset><legend>Màn chiếu</legend><p class="mute sm">Cấu hình Firebase để nối với màn chiếu ở máy khác (giống app Trình Chiếu).</p>
  <label class="fld"><span>apiKey</span><input id="cFk" autocomplete="off" value="${esc(f.apiKey||"")}"></label>
  <label class="fld"><span>databaseURL</span><input id="cFu" value="${esc(f.databaseURL||"")}" placeholder="https://…firebasedatabase.app"></label></fieldset>`}
- <fieldset><legend>Dữ liệu</legend><p class="mute sm">Tiến độ học, ghi chú, lịch dạy, công cụ đã điền lưu trong trình duyệt này. Nên sao lưu định kỳ. File sao lưu không gồm video, nhạc, PDF và ảnh đã thêm vào buổi dạy.</p>
- <div class="row"><button class="btn sm" data-a="saoLuu">Tải file sao lưu</button><label class="btn sm" style="cursor:pointer">Khôi phục từ file<input type="file" accept=".json,application/json" id="cRest" hidden></label><span class="sp"></span><button class="btn sm" data-a="xoaHet" style="color:var(--bad)">Xóa toàn bộ dữ liệu</button></div></fieldset>`,
+ ${KX.chung?"":`<fieldset><legend>Dữ liệu</legend><p class="mute sm">Tiến độ học, ghi chú, lịch dạy, công cụ đã điền lưu trong trình duyệt này. Nên sao lưu định kỳ. File sao lưu không gồm video, nhạc, PDF và ảnh đã thêm vào buổi dạy.</p>
+ <div class="row"><button class="btn sm" data-a="saoLuu">Tải file sao lưu</button><label class="btn sm" style="cursor:pointer">Khôi phục từ file<input type="file" accept=".json,application/json" id="cRest" hidden></label><span class="sp"></span><button class="btn sm" data-a="xoaHet" style="color:var(--bad)">Xóa toàn bộ dữ liệu</button></div></fieldset>`}`,
  `<button class="btn" data-a="dongHop">Đóng</button><button class="btn pri" data-a="luuCai">Lưu</button>`);
- $("#cRest").addEventListener("change",khoiPhuc)};
+ $("#cRest")?.addEventListener("change",khoiPhuc)};
 A.luuCai=()=>{const k=$("#cKey").value.trim(),m=$("#cMod").value.trim();localStorage.setItem("tv2_ai",JSON.stringify(k?{key:k,model:m||MODEL0}:{}));
  const fk=$("#cFk")?.value.trim(),fu=$("#cFu")?.value.trim();if(fk&&fu)localStorage.setItem("tv2_fb",JSON.stringify({apiKey:fk,databaseURL:fu}));else localStorage.removeItem("tv2_fb");
  dongHop();render();toast("Đã lưu cài đặt")};
@@ -2912,12 +3044,9 @@ function khoiHinh(id){const bs=secById(id).b,H=HINH[id];if(!H)return khoi(bs);le
 
 
 /* ========== 9. KHỞI ĐỘNG ========== */
-(function(){
- napAnhGT();
- const u=new URLSearchParams(location.search);
- if(u.has("man2")||u.get("phong")){mayChieu(u.get("phong"),u.has("man2"));return}
- if(u.get("dk")){mayXa(u.get("dk"));return}
- document.body.innerHTML=khung();
+/* them: phần phủ thêm của điện thoại dùng chung */
+function moApp(them=""){
+ document.body.innerHTML=khung()+them;
  const q=$("#q"),box=$("#qres");
  q.addEventListener("input",veTim);
  q.addEventListener("keydown",e=>{const a=$$("a",box),i=a.findIndex(x=>x.classList.contains("on"));
@@ -2927,7 +3056,13 @@ function khoiHinh(id){const bs=secById(id).b,H=HINH[id];if(!H)return khoi(bs);le
  document.addEventListener("click",e=>{if(!e.target.closest(".srch"))box.hidden=true;else if(e.target.closest(".res a")){q.value="";box.hidden=true}});
  document.addEventListener("keydown",e=>{if(e.key=="/"&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)&&!SH&&!$("#mask")){e.preventDefault();q.focus()}});
  window.addEventListener("hashchange",onHash);
- onHash();setTimeout(donTep,4000);
+}
+(function(){
+ napAnhGT();
+ const u=new URLSearchParams(location.search);
+ if(u.has("man2")||u.get("phong")){mayChieu(u.get("phong"),u.has("man2"));return}
+ if(u.get("dk")){mayXa(u.get("dk"));return}
+ moApp();onHash();setTimeout(donTep,4000);tuNoi();
 })();
 
 </script>
