@@ -375,7 +375,11 @@ details.bl>summary{list-style:none;cursor:pointer}details.bl>summary::-webkit-de
 .rm-pl{display:flex;flex-direction:column;min-height:0;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .rm-hd{border-bottom:1px solid var(--line)}.rm-ph{padding:12px 16px 6px;min-width:0}.rm-ph select{width:100%;font-weight:600;font-size:16px;text-overflow:ellipsis}.rm-ph .row{flex-wrap:nowrap;gap:4px;margin-top:4px;min-height:30px}
 .rm-co{background:none;border:0;padding:6px 8px;font-weight:700;color:var(--mute);cursor:pointer;border-radius:8px}.rm-co:hover{background:var(--soft)}
-.dg{padding:4px 12px;margin:0 -12px;border-left:4px solid transparent;border-radius:4px}.dg.on{border-left-color:var(--pri);background:#fff8f8}.dg h2{font-size:1.3em;margin:6px 0}.tg-doc{font-size:14px;padding:8px 10px;max-height:60vh;overflow:auto}
+.rm-nd{position:relative}.kh{min-height:172px;padding:8px 12px 14px;margin:0 -12px;border-left:4px solid transparent;border-radius:4px}.kh.on{border-left-color:var(--pri);background:#fff8f8}.kh.dau{border-top:1px solid var(--line);margin-top:14px;padding-top:16px}.kh .doc{max-width:none}.kh h2{font-size:1.3em;margin:6px 0}
+.kh-d{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 10px;padding:0;border:0;background:none;color:var(--mute);font:inherit;font-size:14px;line-height:1.35;text-align:left;cursor:pointer}.kh-h{flex:none;width:88px;border-radius:4px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}.kh.on .kh-h{box-shadow:0 0 0 2px var(--pri)}.kh-h .sl{pointer-events:none}.kh-t b{display:block;color:var(--ink)}.kh.on .kh-t b{color:var(--pri)}
+.rm-theo{display:inline-flex;align-items:center;gap:7px;background:none;border:0;padding:6px 8px;font-size:13px;font-weight:600;color:var(--mute);cursor:pointer;border-radius:8px;white-space:nowrap}.rm-theo:hover{background:var(--soft)}.rm-theo i{width:26px;height:16px;border-radius:99px;background:#c3c9ce;position:relative;transition:background .15s}.rm-theo i::after{content:"";position:absolute;left:2px;top:2px;width:12px;height:12px;border-radius:50%;background:#fff;transition:transform .15s}.rm-theo.on{color:var(--ink)}.rm-theo.on i{background:var(--pri)}.rm-theo.on i::after{transform:translateX(10px)}
+@media (max-width:899px){.rm-hd .rm-tm{font-size:12px;white-space:nowrap}.rm-hd .rm-theo{padding:3px 4px;gap:5px;font-size:12px}.rm-hd .rm-co{padding:3px 5px}}
+.tg-doc{font-size:14px;padding:8px 10px;max-height:60vh;overflow:auto}
 .rm-tm{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}.rm-tm.over{color:var(--acc);font-weight:600}
 .rm-nd{flex:1;overflow:auto;padding:14px 16px 20px;-webkit-overflow-scrolling:touch;font-size:var(--rmf,16px)}.rm-nd .doc{font-size:inherit}
 .rm-mini{display:none}
@@ -493,6 +497,9 @@ input.h1in:not([type=checkbox]):not(:focus):not(:hover){border-color:transparent
 .show.xem .rm-top,.show.xem .rm-tl,.show.xem .rm-pl,.show.xem .rm-nx,.show.xem .rm-nav,.show.xem .rm-am,.show.rmode .ctl{display:none}
 .show.xem .rm-body{display:block;padding:0}.show.xem .rm-sl{display:block;height:100%;overflow:hidden;position:relative}
 .show.xem #rmCur{height:100%;display:grid;place-items:center;background:#000}.show.xem #rmCur .sl{width:min(100vw,100vh*16/9);width:min(100vw,100dvh*16/9);border-radius:0;box-shadow:none}.show.xem.man #rmCur::after{content:""}
+/* Màn chiếu nằm ngang: slide phủ kín cả hai chiều. Slide PowerPoint khổ 4:3 được kéo ra cho vừa, không cắt mất nội dung */
+@media (min-aspect-ratio:6/5){.show.xem #rmCur .sl.goc,.show.xem #rmCur .sl.trang{width:100vw;height:100vh;height:100dvh;aspect-ratio:auto}.show.xem:not(.ngang) #rmCur .sl.goc .tg-a img,.show.xem:not(.ngang) #rmCur .sl.tl img.kin{object-fit:fill}}
+@media (min-aspect-ratio:6/5) and (max-aspect-ratio:16/9){.show.xem #rmCur .sl{width:100vw;height:100vh;height:100dvh;aspect-ratio:auto}}
 .show.xem .ctl{position:absolute;left:0;right:0;bottom:0;z-index:6;flex-wrap:nowrap;background:rgba(17,28,34,.94);transition:transform .2s;padding-bottom:calc(10px + env(safe-area-inset-bottom))}.show.xem.im .ctl{transform:translateY(100%)}.show.xem.im{cursor:none}.show.xem.im #rmCur{cursor:none}
 .show.xem .rm-dk{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(74px + env(safe-area-inset-bottom));z-index:6;background:rgba(17,28,34,.94);border-radius:12px;padding:8px 12px;width:min(640px,94vw)}.show.xem #dkTr{width:auto}.show.xem.im .rm-dk{display:none}
 .ctl button.on,.rm-ib.on,.dk-b.on{background:var(--pri);border-color:var(--pri);color:#fff}
@@ -1700,7 +1707,7 @@ function veSlide(s,ft,i,tong){const chan=`<div class="ft"><span>${esc(ft)}</span
   if(s.anh&&!s.t&&!than){cls="trang";h=`<div class="tg-a">${anhTep(s.anh)}</div>`}
   else{cls="chu"+(s.anh?" co-anh":"");h=bar+vua(cls,dau,than||"<p></p>",s.anh?2.8:3.3)+(s.anh?`<div class="tg-a">${anhTep(s.anh,s.t)}</div>`:"")}}
  else if(s.k=="video"){const x=dichVideo(s.url);h=`<div class="vd">${s.px?anhTep(s.px):x?.k=="yt"?`<img src="https://i.ytimg.com/vi/${x.id}/hqdefault.jpg" alt="">`:""}<span class="vd-n">${ic("play")}</span><span class="vd-t">${esc(s.t)}</span><div class="vd-l"></div></div>`}
- else if(s.k=="trang")h=`<div class="tg-a">${anhTep(s.m,s.t)}<span class="tg-t">${esc(s.t)}</span></div>`;
+ else if(s.k=="trang"){if(!s.goc&&/ · \d+$/.test(s.t||""))cls+=" tl";h=`<div class="tg-a">${anhTep(s.m,s.t)}<span class="tg-t">${esc(s.t)}</span></div>`}
  return `<div class="sl ${cls}${s.goc?" goc":""}" role="img" aria-label="Slide ${i+1}"><div class="in">${h}</div>${["nghi","video","trang"].includes(s.k)||cls=="trang"?"":chan}</div>`}
 
 /* ---------- Trang Dạy: danh sách buổi ---------- */
@@ -2157,7 +2164,7 @@ function khungDay(b){const L=lichBuoi(b),S=deckBuoi(b),nhac=(b.nhac||[]).length,
    ${nhac?`<div class="rm-dk rm-am"><button class="dk-b" data-a="nhBat">${ic("music")}<span>Nhạc nền</span></button><input type="range" id="nhA" min="0" max="1" step=".05" value="${b.nhv??.4}" aria-label="Âm lượng nhạc nền"><span id="nhT"></span>${nhac>1?`<button class="dk-b" data-a="nhSau" aria-label="Bài sau">${ic("right")}</button>`:""}</div>`:""}
    <div class="rm-nx"><div class="lb">Slide sau</div><div id="rmNext"></div></div></section>
   <section class="rm-pl"><div class="rm-hd"><button class="rm-mini" id="rmMini" data-a="cheDo" aria-label="Xem slide cỡ lớn"></button><div class="rm-ph"><select id="rmChon" aria-label="Phần đang dạy, chọn để chuyển phần">${S[0].it<0?`<option value="-1">Mở đầu buổi</option>`:""}${b.muc.map((m,j)=>`<option value="${j}">${L[j].gio.split("–")[0]} · ${esc(tenPhan(m))}</option>`).join("")}<option value="-2">Kết thúc buổi</option></select>
-  <div class="row"><span class="rm-tm"><span id="shN"></span><span id="shM"></span></span><span class="sp"></span><button class="rm-co" data-a="rmCo" data-v="-1" aria-label="Chữ nhỏ hơn">A−</button><button class="rm-co" data-a="rmCo" data-v="1" aria-label="Chữ lớn hơn">A+</button></div></div></div><div id="rmNd" class="rm-nd"></div></section></div>
+  <div class="row"><span class="rm-tm"><span id="shN"></span><span id="shM"></span></span><span class="sp"></span><button class="rm-theo ${theoBai()?"on":""}" data-a="theoBai" aria-pressed="${theoBai()}" title="Kéo bài tới đâu, slide đổi tới đó"><i></i>Slide theo bài</button><button class="rm-co" data-a="rmCo" data-v="-1" aria-label="Chữ nhỏ hơn">A−</button><button class="rm-co" data-a="rmCo" data-v="1" aria-label="Chữ lớn hơn">A+</button></div></div></div><div id="rmNd" class="rm-nd"></div></section></div>
  <nav class="rm-nav"><button class="rm-bt" data-a="lui" aria-label="Slide trước">${ic("left")}<span>Trước</span></button><div class="rm-cnt" id="rmCnt"></div><button class="rm-bt pri" data-a="toi" aria-label="Slide sau"><span>Sau</span>${ic("right")}</button></nav>
  <div class="ctl"><button data-a="cheDo" aria-label="Về màn điều khiển">${ic("pres")}<span class="hide-m">Màn điều khiển</span></button><span class="sp"></span><button data-a="lui" aria-label="Slide trước">${ic("left")}</button><span class="cnt" id="xmCnt"></span><button data-a="toi" aria-label="Slide sau">${ic("right")}</button><span class="sp"></span>
   ${nhac?`<button data-a="nhBat" aria-label="Bật tắt nhạc nền">${ic("music")}</button>`:""}<button data-a="den" aria-label="Che màn">${ic("den")}</button>${KX.ma?"":`<button data-a="hienQR" aria-label="Mã QR cho điện thoại" title="Mã QR cho điện thoại">${ic("qr")}</button>`}<button data-a="toanMan" class="hide-m" aria-label="Toàn màn hình">${ic("full")}</button></div>`}
@@ -2188,13 +2195,35 @@ function veShow(){const el=$("#show");if(!el||!SH)return;const b=buoiById(SH.bid
  $("#rmNext").innerHTML=sau>0?veBuoc(S,sau,b.ten):`<p class="sm" style="color:var(--dm)">Hết slide.</p>`;
  $("#rmCnt").innerHTML=`<b>${stt(S,i)+1}</b> / ${soSlide(S)}`;$("#xmCnt").textContent=`${stt(S,i)+1} / ${soSlide(S)}`;
  $("#rmChon").value=s.it;
- const nd=$("#rmNd");
- if(SH.pk!==i&&(SH.pk==null||S[SH.pk]?.it!==s.it||s.it<0)){nd.innerHTML=s.it<0?`${s.it==-2&&!b.xong?`<p><button class="btn pri" data-a="xongBuoi">${ic("check")} Đánh dấu đã dạy và thoát</button></p>`:""}<ol class="rm-ct">${b.muc.map((x,j)=>`<li><button data-a="nhayPhan" data-v="${j}"><span class="tm">${L[j].gio}</span><b>${esc(tenPhan(x))}${dsND(b).length>1&&nguoiCua(b,x)?` <small>· ${esc(nguoiCua(b,x))}</small>`:""}</b></button></li>`).join("")}</ol>`
-   :`<p class="rm-ko" hidden>Phần này không có slide, lớp vẫn thấy slide trước.</p>${m.gc?`<div class="rm-gc"><b>Ghi chú của bạn</b><p>${nl(m.gc)}</p></div>`:""}<div class="rm-gc" id="rmGs" hidden></div><article class="doc">${S.tl[s.it].map(x=>`<div class="dg" data-d="${x.d}">${x.doc()}</div>`).join("")}</article>`;nd.scrollTop=0}
- SH.pk=i;const ko=$(".rm-ko",nd),gs=$("#rmGs");if(ko)ko.hidden=!s.an;if(gs){gs.hidden=!s.gc;gs.innerHTML=s.gc?`<b>Ghi chú của slide này</b><p>${nl(s.gc)}</p>`:"";if(s.gc)nd.scrollTop=0}
- const dg=$$(".dg",nd);dg.forEach((x,n)=>{const on=dg.length>1&&!s.an&&x.dataset.d==s.d;x.classList.toggle("on",on);if(on&&!s.gc)nd.scrollTop=n?nd.scrollTop+x.getBoundingClientRect().top-nd.getBoundingClientRect().top-12:0});
+ veBai(b,S,i,L);
  if(!KX.ma)try{s.it==-2?localStorage.removeItem(DANG):SH.bd&&localStorage.setItem(DANG,JSON.stringify({bid:b.id,i,bd:SH.bd,bu:SH.bu,luc:Date.now()}))}catch(e){}
  capGio();KX.ma?xaGui():dayCast()}
+/* ---------- Chữ bài dạy: cả buổi là một mạch, chia khúc theo slide ----------
+   Mỗi bước của buổi là một khúc .kh, đầu khúc có hình nhỏ của slide. Kéo chữ tới khúc nào thì slide đổi theo khúc đó; bấm Trước, Sau thì chữ chạy tới khúc của slide.
+   Nhiều slide cùng nói một đoạn thì đoạn đó chia đều cho các slide. Không bỏ chữ nào của giáo trình. */
+const VACH=160;/* khúc nào có đầu nằm trên vạch này (tính từ mép trên khung chữ) là khúc đang dạy; .kh cao hơn vạch nên bấm tới đâu đúng tới đó */
+function dungBai(b,S,L){const nhieu=dsND(b).length>1,khuc=(i,cls,than)=>{const s=S[i],hn=!s.an;return `<section class="kh ${cls}" data-i="${i}"><button class="kh-d" data-a="toiBuoc" data-v="${i}">${hn?`<span class="kh-h">${veBuoc(S,i,b.ten)}</span>`:""}<span class="kh-t">${hn?`<b>Slide ${stt(S,i)+1}</b>${esc(s.t||s.h||s.ey||"")}`:s.it==-2?"<b>Hết buổi</b>":"Không có slide mới, lớp vẫn thấy slide trước"}</span></button>${s.gc?`<div class="rm-gc"><b>Ghi chú của slide này</b><p>${nl(s.gc)}</p></div>`:""}<div class="doc">${than}</div></section>`};
+ let ra="";if(S[0].it<0)ra+=khuc(0,"",`<ol class="rm-ct">${b.muc.map((x,j)=>`<li><button data-a="nhayPhan" data-v="${j}"><span class="tm">${L[j].gio}</span><b>${esc(tenPhan(x))}${nhieu&&nguoiCua(b,x)?` <small>· ${esc(nguoiCua(b,x))}</small>`:""}</b></button></li>`).join("")}</ol>`);
+ b.muc.forEach((m,it)=>{const I=[],g=document.createElement("div"),D_=new Map();S.forEach((s,i)=>{if(s.it==it)I.push(i)});S.tl[it].forEach(x=>{const a=g.childNodes.length;g.insertAdjacentHTML("beforeend",x.doc());if(!D_.has(x.d))D_.set(x.d,[a,g.childNodes.length])});
+  const N=[...g.childNodes],nhom={};I.forEach(i=>(nhom[S[i].d]=nhom[S[i].d]||[]).push(i));let tr=0;
+  const P=I.map((i,j)=>{if(!j)return 0;const d=D_.get(S[i].d),n=nhom[S[i].d];let p=d?d[0]+Math.round(n.indexOf(i)*(d[1]-d[0])/n.length):tr;while(p>tr&&/^H[2-4]$/.test(N[p-1]?.nodeName||""))p--;return tr=Math.max(tr,p)});
+  I.forEach((i,j)=>{const t=document.createElement("div");t.append(...N.slice(P[j],P[j+1]??N.length));ra+=khuc(i,j?"":"dau",(j||!m.gc?"":`<div class="rm-gc"><b>Ghi chú của bạn</b><p>${nl(m.gc)}</p></div>`)+t.innerHTML)})});
+ const c=S.length-1;return ra+khuc(c,"dau",b.xong?"":`<p><button class="btn pri" data-a="xongBuoi">${ic("check")} Đánh dấu đã dạy và thoát</button></p>`)}
+function veBai(b,S,i,L){const nd=$("#rmNd");if(SH.pk==null){nd.innerHTML=dungBai(b,S,L);SH.pk=1;SH.bc=null}
+ $$(".kh",nd).forEach(x=>x.classList.toggle("on",+x.dataset.i==i));if(SH.che!="day"){SH.bc=null;return}
+ nd.lastElementChild.style.minHeight=Math.max(VACH,nd.clientHeight-20)+"px";if(SH.cuon||SH.bc===i){SH.bc=i;return}
+ const y=i?$(".kh.on",nd).offsetTop-6:0,xa=Math.abs(y-nd.scrollTop)>nd.clientHeight*2;nd.scrollTo({top:y,behavior:SH.bc==null||xa||matchMedia("(prefers-reduced-motion:reduce)").matches?"instant":"smooth"});SH.bc=i;SH.tay=false}
+/* Chỗ đang đọc trong khúc, để giữ lại khi buổi vừa được sửa và phải dựng lại chữ */
+const yBai=()=>{const k=SH?.che=="day"&&$("#rmNd .kh.on");return k?$("#rmNd").scrollTop-k.offsetTop:null};
+const traY=y=>{const k=y!=null&&SH?.che=="day"&&$("#rmNd .kh.on");if(k)$("#rmNd").scrollTo({top:k.offsetTop+Math.min(y,k.offsetHeight-VACH),behavior:"instant"})};
+const theoBai=()=>localStorage.getItem("tv2_theo")!="0";
+/* Chỉ theo khi chính tay người dạy kéo, và đợi dừng kéo một nhịp để lớp không thấy slide chớp qua. Video đang chạy thì giữ nguyên */
+["wheel","touchmove","pointerdown"].forEach(k=>document.addEventListener(k,e=>{if(SH&&e.target.closest?.("#rmNd"))SH.tay=true},{passive:true,capture:true}));
+document.addEventListener("scroll",e=>{if(!SH||e.target.id!="rmNd"||!SH.tay||SH.che!="day"||!theoBai())return;clearTimeout(SH.hc);SH.hc=setTimeout(()=>{const nd=$("#rmNd");if(!SH?.tay||!nd||PV?.chay)return;let i=0;$$(".kh",nd).forEach(x=>{if(x.offsetTop-nd.scrollTop<=VACH)i=+x.dataset.i});if(i===SH.i)return;SH.cuon=true;SH.i=i;try{veShow()}finally{if(SH)SH.cuon=false}},130)},{capture:true,passive:true});
+A.toiBuoc=v=>{if(SH){SH.i=+v;SH.bc=-1;veShow()}};
+A.theoBai=(v,n)=>{const t=!theoBai();localStorage.setItem("tv2_theo",t?"1":"0");n.classList.toggle("on",t);n.setAttribute("aria-pressed",t);toast(t?"Kéo bài tới đâu, slide đổi tới đó":"Kéo bài không đổi slide nữa, bấm Trước, Sau để đổi")};
+/* Trang tài liệu nằm ngang thì được kéo phủ kín màn chiếu; trang đứng giữ nguyên tỉ lệ */
+document.addEventListener("load",e=>{const x=e.target;if(x.tagName=="IMG"&&x.closest(".sl.tl")&&x.naturalWidth>=x.naturalHeight*1.2)x.classList.add("kin")},true);
 function dongShow(giu){const el=$("#show");if(!SH&&!el)return;if(SH)castOff();goVideo();nhacTat();if(el){el.remove();document.body.style.overflow=""}if(SH){clearInterval(SH.tick);clearTimeout(SH.hi);try{SH.wl&&SH.wl.release()}catch(e){}SH=null}if(!giu&&document.fullscreenElement)document.exitFullscreen?.().catch(()=>{})}
 A.chieu=v=>{if(KX.chung)return xaChieu(v);CAST.muonQR=false;moShow(v)};
 A.dongShow=()=>{if(KX.chung){KX.an=true;dongShow();KX.b=null;KX.j="";veThanh();return}KX.ma?location.href=goc():dongShow()};
@@ -2218,6 +2247,7 @@ document.addEventListener("keydown",e=>{if(!SH||$("#mask")||/INPUT|TEXTAREA|SELE
  if($("#qrTo")){if(["Escape","ArrowRight","PageDown"," ","Enter"].includes(k)){e.preventDefault();A.dongQR()}return}
  if(k==" "&&PV&&!PV.loi&&!PV.ngoai&&!PV.tu){e.preventDefault();A.vdChay()}
  else if(["ArrowDown","ArrowUp"].includes(k)&&$("#show").classList.contains("ngang")){e.preventDefault();$("#rmCur .tg-a").scrollBy({top:k=="ArrowDown"?180:-180,behavior:"smooth"})}
+ else if(["ArrowDown","ArrowUp"].includes(k)&&SH.che=="day"){e.preventDefault();SH.tay=true;$("#rmNd").scrollBy({top:k=="ArrowDown"?120:-120,behavior:"smooth"})}
  else if(["ArrowRight","PageDown"," ","Enter"].includes(k)){e.preventDefault();A.toi()}else if(["ArrowLeft","PageUp","Backspace"].includes(k)){e.preventDefault();A.lui()}
  else if(k=="Home"){SH.i=0;veShow()}else if(k=="End"){SH.i=1e9;veShow()}else if(k=="Escape"){if(SH.che=="xem")A.cheDo();else A.dongShow()}
  else if(/^p$/i.test(k))A.cheDo();else if(/^f$/i.test(k))A.toanMan();else if(/^[b.]$/i.test(k))A.den();else if(/^m$/i.test(k))A.nhBat()});
@@ -2402,7 +2432,7 @@ function xaNhan(v){if(!v||!(v.ts>=MC.ts))return;MC.ts=v.ts;MC.v=v;if(v.chuyen){c
  if(KX.chung&&v.bid!==KX.bid){KX.bid=v.bid;try{KX.ten=String(JSON.parse(v.b).ten||"")}catch(e){}}if(KX.an)return veThanh();
  if(+(v.xn?.[KX.id]||0)<KX.n&&Date.now()-KX.luc<4000&&KX.j===v.b)return;
  KX.nhan=true;try{
-  if(KX.j!==v.b){let b;try{b=JSON.parse(v.b)}catch(e){return}b.muc=(b.muc||[]).filter(m=>m&&(m.l=="muc"?dayDuoc(secById(m.id)?.c):m.k!=null?dayDuoc(m.k):true));Object.assign(b,{id:"xa",xong:true,ten:String(b.ten||"")});KX.ten=b.ten;if(KX.chung){xaGhep(b,v.bid);const t=$(".toast");if(t)t.hidden=true}KX.j=v.b;KX.b=b;MC.S=deckBuoi(b);const che=SH?.che||"day";batShow(b,Math.max(0,+v.i||0),che);cho.hidden=true}
+  if(KX.j!==v.b){let b;try{b=JSON.parse(v.b)}catch(e){return}b.muc=(b.muc||[]).filter(m=>m&&(m.l=="muc"?dayDuoc(secById(m.id)?.c):m.k!=null?dayDuoc(m.k):true));Object.assign(b,{id:"xa",xong:true,ten:String(b.ten||"")});KX.ten=b.ten;if(KX.chung){xaGhep(b,v.bid);const t=$(".toast");if(t)t.hidden=true}KX.j=v.b;KX.b=b;MC.S=deckBuoi(b);const che=SH?.che||"day",y=yBai();batShow(b,Math.max(0,+v.i||0),che);traY(y);cho.hidden=true}
   if(!SH)return;const i=Math.max(0,+v.i||0);if(SH.i!==i){if(KX.vd){clearTimeout(KX.vd.h);KX.vd=null}SH.i=i;SH.den=false;veShow()}
   if(SH.den!==!!v.den){SH.den=!!v.den;veShow()}
   SH.bd=v.bd?gioMC(v.bd):0;SH.bu=+v.bu||0;if(v.vao)SH.vao=gioMC(v.vao);MC.sl=SH.sl;
@@ -2447,14 +2477,14 @@ const ganMa=b=>{const s=new Set();b.muc.forEach(m=>{if(!m.u||s.has(m.u))m.u=uid(
 const khoDocs=()=>{const m=new Map();B().forEach(b=>{ganMa(b);m.set(b.id,JSON.stringify(b))});m.set("_d",JSON.stringify(phanChung()));return m};
 /* Đổi dữ liệu từ máy kia rồi vẽ lại: giữ phần đang mở, slide đang chiếu */
 function doiBuoi(f,het){const b=buoiTrang(),[i,k]=String(ui.mp||"").split("|"),mo=b&&i==b.id?b.muc[+k]:null;let T=null;const c=SH&&SH.bid!="xa"&&buoiById(SH.bid);
- if(c){const S=deckBuoi(c),it=S[SH.i]?.it;T={j:JSON.stringify([c.ten,c.muc]),it,m:c.muc[it],off:SH.i-S.findIndex(x=>x.it==it),h:veBuoc(S,SH.i,c.ten)}}
+ if(c){const S=deckBuoi(c),it=S[SH.i]?.it;T={y:yBai(),j:JSON.stringify([c.ten,c.muc]),it,m:c.muc[it],off:SH.i-S.findIndex(x=>x.it==it),h:veBuoc(S,SH.i,c.ten)}}
  f();if(mo){const j=buoiTrang()?.muc.indexOf(mo)??-1;ui.mp=j<0?"":`${i}|${j}`}if(T)chieuLai(T);veChung(het)}
 function veChung(het){if(!$("#page")||!het&&!["","day"].includes(route()[0]||""))return;if(window.Sortable?.active)return void setTimeout(veChung,400,het);veSau()}
 function chieuLai(T){const b=buoiById(SH.bid);if(!b||!b.muc.length)return dongShow();if(JSON.stringify([b.ten,b.muc])===T.j)return;
  const S=deckBuoi(b),j=b.muc.indexOf(T.m),n=S.filter(x=>x.it==j).length,el=$("#show"),t=document.createElement("div");
  SH.i=T.it==-2?S.length-1:j<0?Math.min(SH.i,S.length-1):S.findIndex(x=>x.it==j)+Math.min(T.off,n-1);
  t.innerHTML=khungDay(b);[".rm-tl",".rm-tt","#rmChon"].forEach(q=>$(q,el).replaceWith($(q,t)));
- if(j>=0)SH.it=j;SH.pk=null;SH.sl=veBuoc(S,SH.i,b.ten)===T.h?hien(S,SH.i):null;veShow()}
+ if(j>=0)SH.it=j;SH.pk=null;SH.sl=veBuoc(S,SH.i,b.ten)===T.h?hien(S,SH.i):null;veShow();if(j>=0)traY(T.y)}
 
 /* ---------- Máy tính ---------- */
 /* Mở app ở nhiều thẻ: chỉ một thẻ nói chuyện với điện thoại */
