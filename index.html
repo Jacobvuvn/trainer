@@ -405,6 +405,9 @@ details.bl>summary{list-style:none;cursor:pointer}details.bl>summary::-webkit-de
 @media (min-width:600px) and (max-width:899px){.rm-mini{width:170px}}
 @media (max-width:899px) and (max-height:520px){.rm-top{padding-top:3px;padding-bottom:3px}.rm-ib{width:34px;height:34px}.rm-mini{display:none}.rm-hd{padding:4px 10px}.rm-ph{display:flex;gap:10px;align-items:center}.rm-ph .row{margin:0}.rm-nav{padding-top:4px;padding-bottom:calc(4px + env(safe-area-inset-bottom))}.rm-bt{height:40px}}
 
+/* Máy tính: trang đọc rộng bằng các trang khác; ảnh lẻ nằm cạnh chữ để dòng không quá dài. Hình có khung, bảng thì vẫn nằm riêng một hàng */
+@media (min-width:1100px){.page:has(>.doctr){max-width:clamp(1120px,65vw,1240px)}.doctr{max-width:none}.doctr .khuc{display:flow-root}.doctr .doc .box{display:flow-root}
+.doctr .khuc>.hv,.doctr .khuc>.tw,.doctr .khuc>h3{clear:both}.doctr .khuc>.hv.ben{float:right;width:min(40%,440px,max(220px,var(--w)));margin:6px 0 20px 36px}.doctr #k-dau>.hv+p~h3{clear:none}}
 @media (max-width:1020px){.tool-lay{grid-template-columns:1fr}.kq{position:static;max-height:none}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.pres{grid-template-columns:1fr}.pres .nxt{display:none}}
 @media (max-width:820px){
  .side{display:none}.top{padding:0 14px;height:56px}.srch{flex:1}.top .top-c{display:grid;width:40px;height:40px}
@@ -1385,10 +1388,18 @@ function trangChuong(k,den){const c=chOf(k),sa=GT[GT.indexOf(c)+1],hoc=!traCuu(c
  ${hoc?`<label class="fld"><span>Ghi chú của tôi</span><textarea data-ghi="c${c.k}" rows="3" placeholder="Điều tâm đắc, ví dụ từ việc làm ăn của mình…">${esc(D.note["c"+c.k]||"")}</textarea></label>`:""}
  ${hoc&&coAI()?`<label class="fld"><span>Hỏi trợ lý về chương này</span><div class="row" style="flex-wrap:nowrap"><input id="aiQ" placeholder="Ví dụ: cho tôi một ví dụ ở quán ăn nhỏ"><button class="btn" data-a="aiHoi" data-v="${c.k}">Hỏi</button></div></label><div id="aiA"></div>`:""}
  <div class="nb"><button class="btn gh" data-a="denMuc" data-v="dau">↑ Về đầu chương</button>${xong?`<button class="btn gh donebtn" data-a="boXong" data-v="${c.k}" title="Bấm để bỏ đánh dấu">${ic("check")} Đã học xong</button>`:""}<span class="sp"></span>${hoc&&!xong?`<button class="btn pri" data-a="xongChuong" data-v="${c.k}">${ic("check")} Xong${sa&&!traCuu(sa)?`, sang ${esc(sa.lab)}`:" chương này"}</button>`:sa?`<a class="btn pri" href="#/hoc/c${sa.k}">${esc(sa.lab)} ${ic("right")}</a>`:""}</div></footer></div>`,
- sau(){if(den){cuonToi(den);
+ sau(){canhAnh();if(den){cuonToi(den);
   /* Lần mở đầu phông chữ tải xong làm chữ xê dịch: canh lại nếu người đọc chưa cuộn */
   if(document.readyState!="complete"){const y=scrollY;addEventListener("load",()=>document.fonts.ready.then(()=>{if(Math.abs(scrollY-y)<120)cuonToi(den)}),{once:true})}}
   dangDoc()}}}
+
+/* Màn rộng: ảnh lẻ nằm cạnh chữ khi đoạn chữ theo sau đủ dài; thiếu chữ thì để ảnh đứng giữa như thường, khỏi hở khoảng trống */
+const MAN_RONG=matchMedia("(min-width:1100px)");
+function canhAnh(){if(!MAN_RONG.matches)return;$$(".doctr .khuc>.hv:has(>.hv-anh.n1):has(+p)").forEach(e=>{if(e.classList.contains("ben")||parseFloat(e.firstElementChild.style.maxWidth)<120)return;
+ e.style.setProperty("--w",e.firstElementChild.style.maxWidth);e.classList.toggle("ben",true);
+ let x=e.nextElementSibling,day=0;while(x&&getComputedStyle(x).clear!="both"){day=x.getBoundingClientRect().bottom;x=x.nextElementSibling}
+ e.classList.toggle("ben",e.getBoundingClientRect().bottom-day<=50)})}
+MAN_RONG.addEventListener("change",canhAnh);
 
 const cuonToi=id=>{const e=document.getElementById("k-"+id);if(e)window.scrollTo(0,id=="dau"?0:e.getBoundingClientRect().top+scrollY-$(".mh").getBoundingClientRect().height-($(".top")?.offsetHeight||0)+10)};
 A.denMuc=v=>{const d=$(".mucl");if(d)d.open=false;cuonToi(v);dangDoc()};
