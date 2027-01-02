@@ -637,11 +637,18 @@ function render(){
  $$("[data-nav]").forEach(a=>{const on=a.dataset.nav==k||(k=="test"&&a.dataset.nav=="cong-cu");a.classList.toggle("on",on);on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});
  const o=f(r.slice(1));$("#page").innerHTML=o.h;document.title=(o.t?o.t+" · ":"")+"Trainer · Kinh doanh gia đình";
  o.sau&&o.sau();tra?.()}
+/* Chỉ cho máy cảm ứng. Điện thoại đang trôi theo đà vuốt thì trình duyệt đè vị trí cũ lên trang mới (sang chương sau mà nằm ở cuối chương).
+   Khóa cuộn một nhịp cho hết đà, rồi giữ đúng chỗ tới khi người dùng chạm vào hoặc quá 1,2 giây */
+let thaGiu=null;
+function giuCuon(y){thaGiu?.();if(!matchMedia("(pointer:coarse)").matches)return;const g=document.documentElement,het=performance.now()+1200,LOAI=["touchstart","pointerdown","wheel","keydown"];let con=true;
+ const tha=()=>{con=false;thaGiu=null;g.style.overflow="";LOAI.forEach(k=>removeEventListener(k,tha,true))};thaGiu=tha;
+ LOAI.forEach(k=>addEventListener(k,tha,{capture:true,passive:true}));g.style.overflow="hidden";setTimeout(()=>{if(con)g.style.overflow=""},90);
+ const giu=()=>{if(!con)return;if(Math.abs(scrollY-y)>1)scrollTo(0,y);performance.now()<het?requestAnimationFrame(giu):tha()};giu()}
 /* Quay lại một trang danh sách thì về đúng chỗ đang xem; sang trang khác thì hiện dần cho êm */
 let lastHash=null;const duong=[],choCuon={};if("scrollRestoration" in history)history.scrollRestoration="manual";
 function onHash(){const h=location.hash,cu=lastHash;if(h===cu){render();return}
  if(cu!=null)choCuon[cu]=scrollY;const lui=duong[duong.length-2]===h;lui?duong.pop():duong.push(h);lastHash=h;
- scrollTo(0,0);render();if(lui&&route().length<2)scrollTo(0,choCuon[h]||0);
+ scrollTo(0,0);render();if(lui&&route().length<2)scrollTo(0,choCuon[h]||0);if(cu!=null)giuCuon(scrollY);
  const p=$("#page");p.classList.remove("vao");void p.offsetWidth;p.classList.add("vao")}
 
 /* Bấm nút: data-a="tên hàm" data-v="giá trị" */
@@ -1402,7 +1409,7 @@ function canhAnh(){if(!MAN_RONG.matches)return;$$(".doctr .khuc>.hv:has(>.hv-anh
 MAN_RONG.addEventListener("change",canhAnh);
 
 const cuonToi=id=>{const e=document.getElementById("k-"+id);if(e)window.scrollTo(0,id=="dau"?0:e.getBoundingClientRect().top+scrollY-$(".mh").getBoundingClientRect().height-($(".top")?.offsetHeight||0)+10)};
-A.denMuc=v=>{const d=$(".mucl");if(d)d.open=false;cuonToi(v);dangDoc()};
+A.denMuc=v=>{const d=$(".mucl");if(d)d.open=false;cuonToi(v);giuCuon(scrollY);dangDoc()};
 /* Theo chỗ đang đọc: tên phần trên thanh dính, vạch tiến độ, và nhớ mục để mở lại */
 function dangDoc(){const m=$(".doctr .mh");if(!m)return;const y=m.getBoundingClientRect().bottom+40,ks=$$(".khuc"),x=ks.filter(e=>e.getBoundingClientRect().top<=y).pop()||ks[0],id=x.dataset.k,cao=document.documentElement.scrollHeight-innerHeight;
  $("#tien").style.width=cao>0?Math.min(100,scrollY/cao*100)+"%":"100%";
